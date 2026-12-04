@@ -67,9 +67,6 @@ surfaces:
     prefix: operaton.bpm.
 settings:
   engine:
-    open:
-      - names: [jobExecutorAcquireWithSkipLocked]
-        issue: https://github.com/vanillabp/operaton-adapter/issues/30
     supported:
       - names: [databaseSchemaUpdate]
         key: vanillabp.adapters.<id>.database-schema-update
@@ -400,6 +397,15 @@ settings:
           tested with the defaults of the engine. An application which needs another value sets it
           with a ProcessEnginePlugin: as a bean on Spring Boot, or as a class under
           'vanillabp.adapters.<id>.engine-plugins' on both platforms.
+      - names: [jobExecutorAcquireWithSkipLocked]
+        reason: >-
+          New in Operaton 2.2. The job executor fetches jobs with 'FOR UPDATE SKIP LOCKED', so
+          several nodes on one database do not fetch the same non-exclusive jobs. It helps only an
+          application with many nodes and many jobs, and Operaton chooses the SQL for each database.
+          The adapter is built and tested with the default of the engine, which is off. An
+          application which wants it sets it with a ProcessEnginePlugin: as a bean on Spring Boot,
+          or as a class under 'vanillabp.adapters.<id>.engine-plugins' on both platforms. The
+          adapter does not watch this setting, so the plugin needs no further key.
       - names:
           - autoStoreScriptVariables
           - configureScriptEngineHostAccess
@@ -508,9 +514,6 @@ settings:
           ProcessEnginePlugin: as a bean on Spring Boot, or as a class under
           'vanillabp.adapters.<id>.engine-plugins' on both platforms.
   starter:
-    open:
-      - names: [operaton.bpm.job-executor-acquire-with-skip-locked]
-        issue: https://github.com/vanillabp/operaton-adapter/issues/30
     supported:
       - names: [operaton.bpm.database.schema-update]
         key: vanillabp.adapters.<id>.database-schema-update
@@ -633,6 +636,7 @@ settings:
           - operaton.bpm.database.type
           - operaton.bpm.default-number-of-retries
           - operaton.bpm.job-executor-acquire-by-priority
+          - operaton.bpm.job-executor-acquire-with-skip-locked
           - operaton.bpm.metrics.enabled
         reason: >-
           Settings of the engine which keep their defaults; the engine surface of this file says why
