@@ -144,6 +144,17 @@ DECISIONS.md). Two branches carry it:
   `main`: the fixes where Operaton behaves differently, the tests for them, the module
   `migration-tests`, the parent POM, the documentation and the workflows.
 
+A line which `main` adds to a synced file comes back as a merge conflict whenever Camunda 7
+changes the same place. So put code of this repository into files of its own where you can. A
+file which `generated` never had stays out of every merge. For a key below
+`vanillabp.adapters.<id>.` this works without touching a synced file: write a class which
+implements `OperatonAdditionalKeys` in `core`, name it in `META-INF/services`, and describe the key
+in `core/src/main/resources/META-INF/spring-configuration-metadata.json`. The section
+[Forks](https://github.com/vanillabp/camunda7-adapter/blob/main/CONTRIBUTING.md#forks) of the
+Camunda 7 adapter's `CONTRIBUTING.md` shows a complete example. Choose a file name which the recipe
+can never produce from a Camunda 7 class. Otherwise a later sync may bring a file with the same
+name, and the two clash in the merge.
+
 ### Running a sync
 
 Do this when the Camunda 7 adapter has a release, or when `main` there has a change you want here.
