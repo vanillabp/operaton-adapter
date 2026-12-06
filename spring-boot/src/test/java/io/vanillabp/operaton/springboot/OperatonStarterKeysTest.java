@@ -65,8 +65,8 @@ public class OperatonStarterKeysTest {
               message);
           Assertions.assertTrue(message.contains("  - 'operaton.bpm.webapp.application-path': Add the module "
               + "operaton-adapter-spring-boot-webapps"), message);
-          Assertions.assertTrue(message.contains("  - 'OPERATON_BPM_JOB_EXECUTION_MAX_WAIT': Version 2 has no key"),
-              message);
+          Assertions.assertTrue(message.contains("  - 'OPERATON_BPM_JOB_EXECUTION_MAX_WAIT': Write "
+              + "'vanillabp.adapters.c7.job-executor.max-wait' instead."), message);
 
         });
 
