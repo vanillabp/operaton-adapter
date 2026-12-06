@@ -352,7 +352,7 @@ public final class OperatonIdentifiersTheEngineHolds {
       final var source = deployment.getSource();
       final var deployedByAVanillaBpAdapter = OperatonDeploymentSource
           .writtenByAVanillaBpAdapter(deployment.getName(), source);
-      final var heldBy = "Camunda deployment '%s' (source '%s', deployed at %s)"
+      final var heldBy = "Operaton deployment '%s' (source '%s', deployed at %s)"
           .formatted(
               deployment.getName() != null
                   ? deployment.getName()
@@ -364,7 +364,7 @@ public final class OperatonIdentifiersTheEngineHolds {
       return new Holder(
           deployedByAVanillaBpAdapter
               ? heldBy
-                  + ", which a VanillaBP Operaton adapter deployed under another name"
+                  + ", which a VanillaBP adapter for Operaton or Camunda 7 deployed under another name"
               : heldBy
                   + ", which nothing of this workflow module deployed",
           // a source which names an Operaton adapter of VanillaBP may be this very
