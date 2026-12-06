@@ -489,7 +489,8 @@ public interface VanillaBpOperatonProperties {
   /**
    * The keys of one <code>vanillabp.adapters.&lt;id&gt;.job-executor</code> section. They are the
    * same as on Spring Boot. Each one is empty where the default applies. The defaults are in
-   * {@code OperatonJobExecutorProperties}. Times are numbers of milliseconds.
+   * {@code OperatonJobExecutorProperties}. Times are ISO-8601 durations, read as text so that a
+   * bare number can end the start.
    */
   interface OperatonJobExecutorKeys {
 
