@@ -4,12 +4,15 @@ import io.quarkus.arc.deployment.AdditionalBeanBuildItem;
 import io.quarkus.deployment.annotations.BuildProducer;
 import io.quarkus.deployment.annotations.BuildStep;
 import io.quarkus.deployment.builditem.FeatureBuildItem;
+import io.quarkus.deployment.builditem.RunTimeConfigBuilderBuildItem;
+import io.quarkus.deployment.builditem.StaticInitConfigBuilderBuildItem;
 import io.vanillabp.integration.deployment.pipeline.VanillaBpAdapterDeploymentServiceBuildItem;
 import io.vanillabp.integration.deployment.processservice.VanillaBpMigratableProcessServiceBuildItem;
 import io.vanillabp.operaton.OperatonAdapter;
 import io.vanillabp.operaton.quarkus.deployment.config.OperatonProperties;
 import io.vanillabp.operaton.quarkus.runtime.OperatonAdapterProducer;
 import io.vanillabp.operaton.quarkus.runtime.OperatonEngineProducer;
+import io.vanillabp.operaton.quarkus.runtime.OperatonQuarkusAdditionalKeys;
 import io.vanillabp.operaton.quarkus.runtime.OperatonStartupObserver;
 
 /**
@@ -115,6 +118,26 @@ class OperatonIntegrationProcessor {
 
     return io.quarkus.arc.deployment.UnremovableBeanBuildItem
         .beanTypes(org.operaton.bpm.engine.impl.cfg.ProcessEnginePlugin.class);
+
+  }
+
+  /**
+   * Lets the check for unknown keys accept the keys a fork declares in files of its own. Without
+   * it a declared key would end the start like a typo, because no mapping covers it. The builder
+   * takes part in both configurations Quarkus builds: the overlay of the runtime module is safe at
+   * static init, so the configuration of static init checks <code>vanillabp</code> as well. See
+   * decision 72 in the Camunda 7 adapter's DECISIONS.md.
+   *
+   * @param staticInit Producer for the builder of the static-init configuration
+   * @param runTime Producer for the builder of the runtime configuration
+   */
+  @BuildStep
+  void acceptAdditionalKeys(
+      final BuildProducer<StaticInitConfigBuilderBuildItem> staticInit,
+      final BuildProducer<RunTimeConfigBuilderBuildItem> runTime) {
+
+    staticInit.produce(new StaticInitConfigBuilderBuildItem(OperatonQuarkusAdditionalKeys.class));
+    runTime.produce(new RunTimeConfigBuilderBuildItem(OperatonQuarkusAdditionalKeys.class));
 
   }
 
