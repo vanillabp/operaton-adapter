@@ -103,6 +103,12 @@ recipeList:
       oldFullyQualifiedTypeName: io.vanillabp.camunda7.engine.Camunda7JobExecutorLifecycle
       newFullyQualifiedTypeName: io.vanillabp.camunda7.engine.OperatonJobExecutorLifecycle
   - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: io.vanillabp.camunda7.engine.Camunda7JobExecutorProperties
+      newFullyQualifiedTypeName: io.vanillabp.camunda7.engine.OperatonJobExecutorProperties
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: io.vanillabp.camunda7.engine.Camunda7JobExecutorSettings
+      newFullyQualifiedTypeName: io.vanillabp.camunda7.engine.OperatonJobExecutorSettings
+  - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: io.vanillabp.camunda7.engine.Camunda7JobExecutorSleep
       newFullyQualifiedTypeName: io.vanillabp.camunda7.engine.OperatonJobExecutorSleep
   - org.openrewrite.java.ChangeType:
@@ -313,6 +319,9 @@ recipeList:
       oldFullyQualifiedTypeName: io.vanillabp.camunda7.deployment.Camunda7WorkflowModuleIsolationTest
       newFullyQualifiedTypeName: io.vanillabp.camunda7.deployment.OperatonWorkflowModuleIsolationTest
   - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: io.vanillabp.camunda7.engine.Camunda7AcquireByPriorityWhileSleepingTest
+      newFullyQualifiedTypeName: io.vanillabp.camunda7.engine.OperatonAcquireByPriorityWhileSleepingTest
+  - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: io.vanillabp.camunda7.engine.Camunda7AdapterSettingsGuardTest
       newFullyQualifiedTypeName: io.vanillabp.camunda7.engine.OperatonAdapterSettingsGuardTest
   - org.openrewrite.java.ChangeType:
@@ -336,6 +345,9 @@ recipeList:
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: io.vanillabp.camunda7.engine.Camunda7InstanceIdentityTest
       newFullyQualifiedTypeName: io.vanillabp.camunda7.engine.OperatonInstanceIdentityTest
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: io.vanillabp.camunda7.engine.Camunda7JobExecutorSettingsTest
+      newFullyQualifiedTypeName: io.vanillabp.camunda7.engine.OperatonJobExecutorSettingsTest
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: io.vanillabp.camunda7.engine.Camunda7JobExecutorSleepTest
       newFullyQualifiedTypeName: io.vanillabp.camunda7.engine.OperatonJobExecutorSleepTest
@@ -607,8 +619,26 @@ recipeList:
       oldFullyQualifiedTypeName: io.vanillabp.camunda7.quarkus.Camunda7IdGeneratorTest
       newFullyQualifiedTypeName: io.vanillabp.camunda7.quarkus.OperatonIdGeneratorTest
   - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: io.vanillabp.camunda7.quarkus.Camunda7JobExecutorDefaultsTest
+      newFullyQualifiedTypeName: io.vanillabp.camunda7.quarkus.OperatonJobExecutorDefaultsTest
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: io.vanillabp.camunda7.quarkus.Camunda7JobExecutorKeysTest
+      newFullyQualifiedTypeName: io.vanillabp.camunda7.quarkus.OperatonJobExecutorKeysTest
+  - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: io.vanillabp.camunda7.quarkus.Camunda7JobExecutorLifecycleTest
       newFullyQualifiedTypeName: io.vanillabp.camunda7.quarkus.OperatonJobExecutorLifecycleTest
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: io.vanillabp.camunda7.quarkus.Camunda7JobExecutorPoolWarningTest
+      newFullyQualifiedTypeName: io.vanillabp.camunda7.quarkus.OperatonJobExecutorPoolWarningTest
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: io.vanillabp.camunda7.quarkus.Camunda7JobExecutorTimeWithoutUnitTest
+      newFullyQualifiedTypeName: io.vanillabp.camunda7.quarkus.OperatonJobExecutorTimeWithoutUnitTest
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: io.vanillabp.camunda7.quarkus.Camunda7JobExecutorWrongTypeTest
+      newFullyQualifiedTypeName: io.vanillabp.camunda7.quarkus.OperatonJobExecutorWrongTypeTest
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: io.vanillabp.camunda7.quarkus.Camunda7JobExecutorWrongValueTest
+      newFullyQualifiedTypeName: io.vanillabp.camunda7.quarkus.OperatonJobExecutorWrongValueTest
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: io.vanillabp.camunda7.quarkus.Camunda7ListenersNobodyAllowedTest
       newFullyQualifiedTypeName: io.vanillabp.camunda7.quarkus.OperatonListenersNobodyAllowedTest
@@ -693,6 +723,9 @@ recipeList:
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: io.vanillabp.camunda7.quarkus.runtime.Camunda7EngineExtensionKeysEdgeCasesTest
       newFullyQualifiedTypeName: io.vanillabp.camunda7.quarkus.runtime.OperatonEngineExtensionKeysEdgeCasesTest
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: io.vanillabp.camunda7.quarkus.runtime.Camunda7QuarkusEngineHolderPoolSizeTest
+      newFullyQualifiedTypeName: io.vanillabp.camunda7.quarkus.runtime.OperatonQuarkusEngineHolderPoolSizeTest
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: io.vanillabp.camunda7.quarkus.it.Camunda7DmnFeelLegacyBehaviorTest
       newFullyQualifiedTypeName: io.vanillabp.camunda7.quarkus.it.OperatonDmnFeelLegacyBehaviorTest
@@ -781,6 +814,9 @@ recipeList:
       oldFullyQualifiedTypeName: io.vanillabp.camunda7.springboot.diagnostics.Camunda7StartupExplanationFailureAnalyzer
       newFullyQualifiedTypeName: io.vanillabp.camunda7.springboot.diagnostics.OperatonStartupExplanationFailureAnalyzer
   - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: io.vanillabp.camunda7.springboot.engine.Camunda7ConnectionPoolSize
+      newFullyQualifiedTypeName: io.vanillabp.camunda7.springboot.engine.OperatonConnectionPoolSize
+  - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: io.vanillabp.camunda7.springboot.engine.Camunda7EngineDatabase
       newFullyQualifiedTypeName: io.vanillabp.camunda7.springboot.engine.OperatonEngineDatabase
   - org.openrewrite.java.ChangeType:
@@ -816,6 +852,9 @@ recipeList:
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: io.vanillabp.camunda7.springboot.it.Camunda7IdGeneratorKeyTest
       newFullyQualifiedTypeName: io.vanillabp.camunda7.springboot.it.OperatonIdGeneratorKeyTest
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: io.vanillabp.camunda7.springboot.it.Camunda7JobExecutorKeysTest
+      newFullyQualifiedTypeName: io.vanillabp.camunda7.springboot.it.OperatonJobExecutorKeysTest
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: io.vanillabp.camunda7.springboot.it.Camunda7SwitchAtTaskLevelEndsTheStartTest
       newFullyQualifiedTypeName: io.vanillabp.camunda7.springboot.it.OperatonSwitchAtTaskLevelEndsTheStartTest
