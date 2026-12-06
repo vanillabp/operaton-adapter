@@ -142,8 +142,13 @@ The keys are the ones of the Camunda 7 adapter, at `vanillabp.adapters.<id>.*`:
 `allow-listeners`, `allow-plugins-to-change-adapter-settings`, `sleep-until-something-is-due`,
 `db-metrics-reporting` and the block `job-executor`. None of them names Camunda, so none of them changed.
 Operaton's job executor has one setting the Camunda 7 engine lacks, `jobExecutorAcquireWithSkipLocked`.
-It has no key below `job-executor` yet
-([#30](https://github.com/vanillabp/operaton-adapter/issues/30)). `message-time-to-live` is not one of them: it names no adapter
+Its key is `job-executor.acquire-with-skip-locked`, `false` by default as in the engine. With `true`,
+the query which fetches the jobs skips the rows another engine on the same database is locking at
+that moment (`FOR UPDATE SKIP LOCKED`). Operaton skips only jobs modelled with
+`operaton:exclusive="false"`. Every other job is exclusive and fetched as without the key. The key lives in a file of this repository,
+`OperatonSkipLockedKeys` in `core`, which the adapter finds through `META-INF/services` of each
+platform module (see the section "Forks" of the Camunda 7 adapter's `CONTRIBUTING.md`).
+`message-time-to-live` is not one of them: it names no adapter
 and is set for a workflow module, a workflow or a message
 (`vanillabp.workflow-modules.<workflow-module-id>.message-time-to-live`, see
 [decision 54 of the Camunda 7 adapter](https://github.com/vanillabp/camunda7-adapter/blob/main/DECISIONS.md#54-addendum-to-decision-53-the-platform-resolves-the-message-time-to-live)). The adapter reads none of Operaton's own keys (`operaton.bpm.*`,

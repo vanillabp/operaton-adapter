@@ -67,9 +67,6 @@ surfaces:
     prefix: operaton.bpm.
 settings:
   engine:
-    open:
-      - names: [jobExecutorAcquireWithSkipLocked]
-        issue: https://github.com/vanillabp/operaton-adapter/issues/30
     supported:
       - names: [databaseSchemaUpdate]
         key: vanillabp.adapters.<id>.database-schema-update
@@ -99,6 +96,8 @@ settings:
         key: vanillabp.adapters.<id>.job-executor.priority-range-min
       - names: [jobExecutorPriorityRangeMax]
         key: vanillabp.adapters.<id>.job-executor.priority-range-max
+      - names: [jobExecutorAcquireWithSkipLocked]
+        key: vanillabp.adapters.<id>.job-executor.acquire-with-skip-locked
     # A ProcessEnginePlugin of the application which changes one of the settings below ends the
     # start. The message names the setting, the adapter's value and the plugin. With
     # 'vanillabp.adapters.<id>.allow-plugins-to-change-adapter-settings: true' the start goes on, with
@@ -514,9 +513,6 @@ settings:
           ProcessEnginePlugin: as a bean on Spring Boot, or as a class under
           'vanillabp.adapters.<id>.engine-plugins' on both platforms.
   starter:
-    open:
-      - names: [operaton.bpm.job-executor-acquire-with-skip-locked]
-        issue: https://github.com/vanillabp/operaton-adapter/issues/30
     supported:
       - names: [operaton.bpm.database.schema-update]
         key: vanillabp.adapters.<id>.database-schema-update
@@ -552,6 +548,8 @@ settings:
         key: vanillabp.adapters.<id>.job-executor.backoff-decrease-threshold
       - names: [operaton.bpm.job-executor-acquire-by-priority]
         key: vanillabp.adapters.<id>.job-executor.acquire-by-priority
+      - names: [operaton.bpm.job-executor-acquire-with-skip-locked]
+        key: vanillabp.adapters.<id>.job-executor.acquire-with-skip-locked
       - names: [operaton.bpm.admin-user.id]
         key: vanillabp.adapters.<id>.webapps.admin-user.id (module spring-boot-webapps)
       - names: [operaton.bpm.admin-user.password]
