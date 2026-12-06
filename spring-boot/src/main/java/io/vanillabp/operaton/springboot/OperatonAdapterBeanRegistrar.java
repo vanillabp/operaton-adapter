@@ -95,6 +95,16 @@ public class OperatonAdapterBeanRegistrar implements BeanRegistrar {
           whereTheSwitchIsSetAsConfiguration(environment));
     }
 
+    // a key of this adapter below an id of another type is bound by the overlay, so the
+    // platform counts it as read. Nothing reads it there, so it ends the start
+    if (!operatonAdapterIds.isEmpty()) {
+      registry.registerBean(
+          "Operaton_KeysBelowOtherAdaptersCheck",
+          OperatonKeysBelowOtherAdaptersCheck.class,
+          spec -> spec.supplier(supplierContext -> new OperatonKeysBelowOtherAdaptersCheck(
+              operatonAdapterIds, environment)));
+    }
+
     operatonAdapterIds
         .forEach(adapterId -> {
 

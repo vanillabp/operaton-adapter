@@ -11,6 +11,7 @@ import io.quarkus.runtime.configuration.ConfigBuilder;
 import io.smallrye.config.SmallRyeConfigBuilder;
 import io.vanillabp.operaton.engine.OperatonAdditionalKeys;
 import io.vanillabp.operaton.engine.OperatonAdditionalSettings;
+import io.vanillabp.operaton.engine.OperatonKeysBelowOtherAdapters;
 
 /**
  * Reads the {@link OperatonAdditionalKeys} on Quarkus, and makes the check for unknown keys
@@ -24,12 +25,9 @@ import io.vanillabp.operaton.engine.OperatonAdditionalSettings;
  * as <code>vanillabp.adapters.*.&lt;name&gt;</code>. A key next to them which nobody declares
  * still ends the start. The engine producer then reads each declared key as text.
  * <p>
- * The check for unknown keys does not run yet in an application with this adapter. Quarkus leaves
- * every key below a prefix alone at runtime when a BUILD_TIME mapping has the same prefix as a
- * RUN_TIME mapping, and the deployment module has such a BUILD_TIME mapping for
- * <code>vanillabp</code>. Decision 72 in the Camunda 7 adapter's DECISIONS.md says why it stays for now.
- * The builder is needed anyway: {@code OperatonAdditionalKeysUnknownCheckTest} shows that without
- * it a declared key ends the start as soon as the check runs.
+ * Without the builder a declared key ends the start, see
+ * {@code OperatonAdditionalKeysUnknownCheckTest}. Decision 72 in the Camunda 7 adapter's DECISIONS.md
+ * says why a fork declares keys this way.
  * <p>
  * The pattern holds for every adapter id, whatever its type. So
  * {@link #endTheStartOnKeysOfOtherAdapters} ends the start where a declared key stands below an
@@ -100,20 +98,13 @@ public final class OperatonQuarkusAdditionalKeys implements ConfigBuilder {
       final var adapterAndName = adapterAndNameOf(propertyName);
       if ((adapterAndName != null) && names.contains(adapterAndName.get(1)) && !operatonAdapterIds
           .contains(adapterAndName.get(0))) {
-        findings.add("  - '%s': adapter '%s' is no Operaton adapter, so nothing reads this key."
-            .formatted(propertyName, adapterAndName.get(0)));
+        findings.add(OperatonKeysBelowOtherAdapters.finding(propertyName, adapterAndName.get(0)));
       }
     }
     if (findings.isEmpty()) {
       return;
     }
-    throw new IllegalStateException("""
-        These keys are read only below an Operaton adapter id:
-        %s
-        Write each of them below an Operaton adapter id (%s), or remove it."""
-        .formatted(String.join("\n", findings), operatonAdapterIds.isEmpty()
-            ? "there is none yet"
-            : String.join(", ", operatonAdapterIds)));
+    throw OperatonKeysBelowOtherAdapters.refusal(findings, operatonAdapterIds);
 
   }
 
