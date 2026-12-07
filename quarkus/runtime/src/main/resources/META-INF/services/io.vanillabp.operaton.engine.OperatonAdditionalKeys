@@ -1,4 +1,0 @@
-# The keys of this repository which the Camunda 7 adapter does not have. The line sits in each
-# platform module and not in core: a test of core which comes from the Camunda 7 adapter expects
-# no implementation on the class path of core.
-io.vanillabp.operaton.engine.OperatonSkipLockedKeys

@@ -21,7 +21,7 @@ import io.vanillabp.operaton.springboot.processservice.OperatonProcessServiceCon
 /**
  * <code>vanillabp.adapters.&lt;id&gt;.job-executor.acquire-with-skip-locked</code> on a booted Spring
  * Boot application. The test adds no line to <code>META-INF/services</code>: the adapter finds
- * {@link OperatonSkipLockedKeys} through the line the module brings, as an application does.
+ * {@link OperatonSkipLockedKeys} through the line <code>core</code> brings, as an application does.
  */
 @ExtendWith(SuppressOutputExtension.class)
 public class OperatonSkipLockedKeyTest {
@@ -116,6 +116,31 @@ public class OperatonSkipLockedKeyTest {
           Assertions.assertTrue(message.contains("'"
               + KEY
               + "' is 'maybe'. Write true or false."), message);
+
+        });
+
+  }
+
+  @Test
+  @DisplayName("the key of Operaton's starter ends the start and names the adapter's key")
+  public void theKeyOfOperatonsStarterNamesTheAdaptersKey() {
+
+    final var replaced = "operaton.bpm.job-executor-acquire-with-skip-locked";
+    contextRunner
+        .withPropertyValues(
+            "spring.config.location=classpath:application.yaml",
+            "spring.datasource.url=jdbc:h2:mem:operaton-skip-locked-starter-key;DB_CLOSE_DELAY=-1",
+            replaced
+                + "=true")
+        .run(context -> {
+
+          Assertions.assertNotNull(context.getStartupFailure(), "the start should end");
+          final var message = messagesOf(context.getStartupFailure());
+          Assertions.assertTrue(message.contains("'"
+              + replaced
+              + "': Write '"
+              + KEY
+              + "' instead."), message);
 
         });
 

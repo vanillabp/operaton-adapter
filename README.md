@@ -146,8 +146,12 @@ Its key is `job-executor.acquire-with-skip-locked`, `false` by default as in the
 the query which fetches the jobs skips the rows another engine on the same database is locking at
 that moment (`FOR UPDATE SKIP LOCKED`). Operaton skips only jobs modelled with
 `operaton:exclusive="false"`. Every other job is exclusive and fetched as without the key. The key lives in a file of this repository,
-`OperatonSkipLockedKeys` in `core`, which the adapter finds through `META-INF/services` of each
-platform module (see the section "Forks" of the Camunda 7 adapter's `CONTRIBUTING.md`).
+`OperatonSkipLockedKeys` in `core`, which the adapter finds through `META-INF/services` of `core`
+(see the section "Forks" of the Camunda 7 adapter's `CONTRIBUTING.md`). Operaton's starter calls the
+setting `operaton.bpm.job-executor-acquire-with-skip-locked`, and its Quarkus extension
+`quarkus.operaton.generic-config.job-executor-acquire-with-skip-locked`. Where an application still
+has one of them, the start ends with "Write 'vanillabp.adapters.<id>.job-executor.acquire-with-skip-locked'
+instead."
 `message-time-to-live` is not one of them: it names no adapter
 and is set for a workflow module, a workflow or a message
 (`vanillabp.workflow-modules.<workflow-module-id>.message-time-to-live`, see

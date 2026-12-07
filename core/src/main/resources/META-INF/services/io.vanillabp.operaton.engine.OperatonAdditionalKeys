@@ -1,0 +1,2 @@
+# The keys of this repository which the Camunda 7 adapter does not have.
+io.vanillabp.operaton.engine.OperatonSkipLockedKeys
