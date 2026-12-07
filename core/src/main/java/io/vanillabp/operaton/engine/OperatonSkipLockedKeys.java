@@ -23,8 +23,14 @@ import org.operaton.bpm.engine.impl.jobexecutor.JobExecutor;
  * <p>
  * The Camunda 7 adapter does not know this setting, and the code of this repository comes from
  * there. So the key lives in this file of its own, see {@link OperatonAdditionalKeys}. The adapter
- * finds it through a line in <code>META-INF/services</code> of each platform module, Spring Boot
- * and Quarkus.
+ * finds it through a line in <code>META-INF/services</code> of <code>core</code>, so both
+ * platforms find it.
+ * <p>
+ * Operaton's Spring Boot starter calls the same setting
+ * <code>operaton.bpm.job-executor-acquire-with-skip-locked</code>, and its Quarkus extension
+ * <code>quarkus.operaton.generic-config.job-executor-acquire-with-skip-locked</code>. The adapter
+ * reads neither. Where the configuration still has one of them, the start ends and the message
+ * names this key instead.
  */
 public final class OperatonSkipLockedKeys implements OperatonAdditionalKeys {
 
@@ -41,7 +47,10 @@ public final class OperatonSkipLockedKeys implements OperatonAdditionalKeys {
   @Override
   public List<OperatonAdditionalKey> keys() {
 
-    return List.of(OperatonAdditionalKey.ofBoolean(ACQUIRE_WITH_SKIP_LOCKED));
+    return List.of(OperatonAdditionalKey
+        .ofBoolean(ACQUIRE_WITH_SKIP_LOCKED)
+        .replacesStarterKey("job-executor-acquire-with-skip-locked")
+        .replacesExtensionKey("generic-config.job-executor-acquire-with-skip-locked"));
 
   }
 

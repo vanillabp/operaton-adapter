@@ -11,7 +11,7 @@ import io.vanillabp.operaton.quarkus.sample.TestWorkflowService;
 /**
  * The application of the tests of <code>job-executor.acquire-with-skip-locked</code> on Quarkus.
  * Its archive names no implementation of the additional keys in <code>META-INF/services</code>.
- * The adapter has to find {@link OperatonSkipLockedKeys} through the line its runtime module
+ * The adapter has to find {@link OperatonSkipLockedKeys} through the line <code>core</code>
  * brings, the same way an application finds it.
  */
 final class OperatonSkipLockedApplication {

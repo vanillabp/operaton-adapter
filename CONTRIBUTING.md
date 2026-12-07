@@ -148,11 +148,13 @@ A line which `main` adds to a synced file comes back as a merge conflict wheneve
 changes the same place. So put code of this repository into files of its own where you can. A
 file which `generated` never had stays out of every merge. For a key below
 `vanillabp.adapters.<id>.` this works without touching a synced file: write a class which
-implements `OperatonAdditionalKeys` in `core`, name it in `META-INF/services`, and describe the key
-in `core/src/main/resources/META-INF/spring-configuration-metadata.json`. Here the line in
-`META-INF/services` goes into `spring-boot` and `quarkus/runtime`, not into `core`. A synced test
-of `core`, `OperatonAdditionalSettingsTest`, expects no implementation on the class path of `core`.
-`OperatonSkipLockedKeys` is the example in this repository. The section
+implements `OperatonAdditionalKeys` in `core`, name it in `core/src/main/resources/META-INF/services`, and describe the key in
+`core/src/main/resources/META-INF/spring-configuration-metadata.json`. Where Operaton's starter or
+its Quarkus extension has a key for the same setting, name it with `replacesStarterKey` and
+`replacesExtensionKey`. An application which still has the old key then gets a hint which names the
+new key. `OperatonSkipLockedKeys` is the example in this repository: it replaces
+`operaton.bpm.job-executor-acquire-with-skip-locked` and
+`quarkus.operaton.generic-config.job-executor-acquire-with-skip-locked`. The section
 [Forks](https://github.com/vanillabp/camunda7-adapter/blob/main/CONTRIBUTING.md#forks) of the
 Camunda 7 adapter's `CONTRIBUTING.md` shows a complete example. Choose a file name which the recipe
 can never produce from a Camunda 7 class. Otherwise a later sync may bring a file with the same

@@ -112,7 +112,8 @@ public class OperatonEngineProducer {
     // warns about it. So it ends the start, with what to write instead
     if (!operatonAdapterIds.isEmpty()) {
       OperatonEngineExtensionKeys
-          .endTheStartOnKeysOfTheEngineExtension(operatonAdapterIds, ConfigProvider.getConfig().getPropertyNames());
+          .endTheStartOnKeysOfTheEngineExtension(operatonAdapterIds, ConfigProvider.getConfig().getPropertyNames(),
+              OperatonQuarkusAdditionalKeys.replacedExtensionKeys());
       // the overlay maps the emergency exit. So a value in application.yaml would be taken
       // over by the mapping and still change nothing
       io.vanillabp.operaton.wiring.SuspendedProcessDefinitions
