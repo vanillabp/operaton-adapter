@@ -91,6 +91,38 @@ public final class OperatonAdditionalSettings {
   }
 
   /**
+   * The keys of the engine's Spring Boot starter which the declared keys replace, see
+   * {@link OperatonAdditionalKey#replacesStarterKey}.
+   *
+   * @param implementations What {@link #load} found
+   * @return For each replaced key below <code>&lt;name&gt;.bpm.</code> the name of the key which
+   *         replaces it, below <code>vanillabp.adapters.&lt;id&gt;.</code>
+   */
+  public static Map<String, String> replacedStarterKeysOf(
+      final List<OperatonAdditionalKeys> implementations) {
+
+    keysOf(implementations);
+    return replacedKeysOf(implementations, OperatonAdditionalKey::replacedStarterKeys);
+
+  }
+
+  /**
+   * The keys of the engine's Quarkus extension which the declared keys replace, see
+   * {@link OperatonAdditionalKey#replacesExtensionKey}.
+   *
+   * @param implementations What {@link #load} found
+   * @return For each replaced key below <code>quarkus.&lt;name&gt;.</code> the name of the key
+   *         which replaces it, below <code>vanillabp.adapters.&lt;id&gt;.</code>
+   */
+  public static Map<String, String> replacedExtensionKeysOf(
+      final List<OperatonAdditionalKeys> implementations) {
+
+    keysOf(implementations);
+    return replacedKeysOf(implementations, OperatonAdditionalKey::replacedExtensionKeys);
+
+  }
+
+  /**
    * Reads the values of one adapter id.
    *
    * @param adapterId The adapter id whose engine is being built
@@ -359,17 +391,65 @@ public final class OperatonAdditionalSettings {
 
   }
 
+  private static Map<String, String> replacedKeysOf(
+      final Collection<OperatonAdditionalKeys> implementations,
+      final Function<OperatonAdditionalKey, List<String>> replacedKeys) {
+
+    final var result = new LinkedHashMap<String, String>();
+    implementations
+        .stream()
+        .flatMap(implementation -> implementation
+            .keys()
+            .stream())
+        .forEach(key -> replacedKeys
+            .apply(key)
+            .forEach(replaced -> result.put(replaced, key.name())));
+    return Map.copyOf(result);
+
+  }
+
+  /**
+   * Ends with a message where two declared keys replace the same old key. The old key is compared
+   * without its dashes, because both platforms bind <code>acquire-by-priority</code> and
+   * <code>acquireByPriority</code> as the same key.
+   *
+   * @param kind What the old keys are, for the message
+   * @param replacedBy The declared key which replaces each old key so far, by the old key without
+   *          dashes
+   * @param replacedKeys The old keys one declared key replaces
+   * @param name The name of that declared key
+   * @param className The class which declares it
+   */
+  private static void refuseTwoReplacementsOfOneKey(
+      final String kind,
+      final Map<String, String> replacedBy,
+      final List<String> replacedKeys,
+      final String name,
+      final String className) {
+
+    for (final var replaced : replacedKeys) {
+      final var earlier = replacedBy.putIfAbsent(replaced.replace("-", ""), "'%s' of %s".formatted(name, className));
+      if (earlier != null) {
+        throw new IllegalStateException("The %s '%s' is replaced by %s and by '%s' of %s. Let only one of them replace it."
+            .formatted(kind, replaced, earlier, name, className));
+      }
+    }
+
+  }
+
   /**
    * The declared keys by name.
    *
-   * @throws IllegalStateException If two implementations declare the same key, or one declares
-   *           a key the adapter reads itself
+   * @throws IllegalStateException If two implementations declare the same key, one declares a
+   *           key the adapter reads itself, or two keys replace the same old key
    */
   private static Map<String, OperatonAdditionalKey> keysOf(
       final Collection<OperatonAdditionalKeys> implementations) {
 
     final var result = new LinkedHashMap<String, OperatonAdditionalKey>();
     final var declaredBy = new LinkedHashMap<String, String>();
+    final var starterKeyReplacedBy = new LinkedHashMap<String, String>();
+    final var extensionKeyReplacedBy = new LinkedHashMap<String, String>();
     final var keysOfTheAdapter = keysOfTheAdapter();
     for (final var implementation : implementations) {
       final var className = implementation
@@ -387,6 +467,10 @@ public final class OperatonAdditionalSettings {
               "The additional key '%s' of %s is a key the adapter reads itself. Give it a name of its own."
                   .formatted(key.name(), className));
         }
+        refuseTwoReplacementsOfOneKey("starter key", starterKeyReplacedBy, key.replacedStarterKeys(), key.name(),
+            className);
+        refuseTwoReplacementsOfOneKey("Quarkus extension key", extensionKeyReplacedBy, key.replacedExtensionKeys(),
+            key.name(), className);
         result.put(key.name(), key);
       }
     }

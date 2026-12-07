@@ -757,8 +757,17 @@ recipeList:
       oldFullyQualifiedTypeName: io.vanillabp.camunda7.quarkus.additionalkeys.Camunda7AdditionalKeysUnknownCheckTest
       newFullyQualifiedTypeName: io.vanillabp.camunda7.quarkus.additionalkeys.OperatonAdditionalKeysUnknownCheckTest
   - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: io.vanillabp.camunda7.quarkus.additionalkeys.Camunda7CompetingAcquisitionKeys
+      newFullyQualifiedTypeName: io.vanillabp.camunda7.quarkus.additionalkeys.OperatonCompetingAcquisitionKeys
+  - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: io.vanillabp.camunda7.quarkus.additionalkeys.Camunda7ExclusiveAcquisitionKeys
       newFullyQualifiedTypeName: io.vanillabp.camunda7.quarkus.additionalkeys.OperatonExclusiveAcquisitionKeys
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: io.vanillabp.camunda7.quarkus.additionalkeys.Camunda7KeysReplacingTheSameKeyTest
+      newFullyQualifiedTypeName: io.vanillabp.camunda7.quarkus.additionalkeys.OperatonKeysReplacingTheSameKeyTest
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: io.vanillabp.camunda7.quarkus.additionalkeys.Camunda7ReplacedEngineExtensionKeysTest
+      newFullyQualifiedTypeName: io.vanillabp.camunda7.quarkus.additionalkeys.OperatonReplacedEngineExtensionKeysTest
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: io.vanillabp.camunda7.quarkus.runtime.Camunda7EngineExtensionKeysEdgeCasesTest
       newFullyQualifiedTypeName: io.vanillabp.camunda7.quarkus.runtime.OperatonEngineExtensionKeysEdgeCasesTest
@@ -900,6 +909,9 @@ recipeList:
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: io.vanillabp.camunda7.springboot.additionalkeys.Camunda7AdditionalKeysTest
       newFullyQualifiedTypeName: io.vanillabp.camunda7.springboot.additionalkeys.OperatonAdditionalKeysTest
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: io.vanillabp.camunda7.springboot.additionalkeys.Camunda7CompetingAcquisitionKeys
+      newFullyQualifiedTypeName: io.vanillabp.camunda7.springboot.additionalkeys.OperatonCompetingAcquisitionKeys
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: io.vanillabp.camunda7.springboot.additionalkeys.Camunda7ExclusiveAcquisitionKeys
       newFullyQualifiedTypeName: io.vanillabp.camunda7.springboot.additionalkeys.OperatonExclusiveAcquisitionKeys

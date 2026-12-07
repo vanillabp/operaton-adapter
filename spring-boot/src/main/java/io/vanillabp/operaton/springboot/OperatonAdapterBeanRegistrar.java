@@ -19,6 +19,7 @@ import io.vanillabp.integration.adapter.AdapterBeanRegistrarSupport;
 import io.vanillabp.integration.adapter.spi.workflowtask.WorkflowTaskInvoker;
 import io.vanillabp.integration.config.EmptySections;
 import io.vanillabp.operaton.deployment.OperatonDeploymentService;
+import io.vanillabp.operaton.engine.OperatonAdditionalSettings;
 import io.vanillabp.operaton.engine.OperatonEngineProperties;
 import io.vanillabp.operaton.engine.OperatonInstanceIdentity;
 import io.vanillabp.operaton.processservice.OperatonProcessService;
@@ -88,7 +89,8 @@ public class OperatonAdapterBeanRegistrar implements BeanRegistrar {
           propertyNames(environment),
           OperatonVersionOneKeys.webappsModuleIsPresent(classLoader),
           OperatonVersionOneKeys.externalTaskClientIsPresent(classLoader),
-          OperatonVersionOneKeys.engineExternalTaskClientIsPresent(classLoader));
+          OperatonVersionOneKeys.engineExternalTaskClientIsPresent(classLoader),
+          OperatonAdditionalSettings.replacedStarterKeysOf(OperatonAdditionalSettings.load(applicationClassLoader())));
       // the overlay binds the emergency exit. So a value in application.yaml would be
       // taken over by the binding and still change nothing
       io.vanillabp.operaton.wiring.SuspendedProcessDefinitions.refuseTheSwitchSetAsConfiguration(
@@ -435,6 +437,23 @@ public class OperatonAdapterBeanRegistrar implements BeanRegistrar {
       final String adapterId) {
 
     return workflowModuleId -> overlay.configuredTenantFor(adapterId, workflowModuleId);
+
+  }
+
+  /**
+   * The class loader of the application, which finds the additional keys of a fork. A registrar
+   * is not told the class loader of its context, so it takes the context class loader of the
+   * thread. While an application starts, that is the class loader of the application. An
+   * {@code ApplicationContextRunner} with a class loader of its own sets it there as well.
+   */
+  private static ClassLoader applicationClassLoader() {
+
+    final var contextClassLoader = Thread
+        .currentThread()
+        .getContextClassLoader();
+    return contextClassLoader != null
+        ? contextClassLoader
+        : OperatonAdapterBeanRegistrar.class.getClassLoader();
 
   }
 

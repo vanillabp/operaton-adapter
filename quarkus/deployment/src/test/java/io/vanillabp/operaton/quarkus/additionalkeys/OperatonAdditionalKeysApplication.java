@@ -34,6 +34,31 @@ final class OperatonAdditionalKeysApplication {
   static JavaArchive archive(
       final String configuration) {
 
+    return archive(configuration, OperatonExclusiveAcquisitionKeys.class);
+
+  }
+
+  /**
+   * The archive of an application with a second fork's key, which replaces the same old keys as
+   * {@link OperatonExclusiveAcquisitionKeys}.
+   *
+   * @return The archive
+   */
+  static JavaArchive archiveWithTwoKeysReplacingTheSameKey() {
+
+    return archive("application", OperatonExclusiveAcquisitionKeys.class, OperatonCompetingAcquisitionKeys.class)
+        .addClass(OperatonCompetingAcquisitionKeys.class);
+
+  }
+
+  /**
+   * The archive of the application, with the given implementations in one file in
+   * <code>META-INF/services</code>. A second file of the same name would not replace the first.
+   */
+  private static JavaArchive archive(
+      final String configuration,
+      final Class<?>... implementations) {
+
     return ShrinkWrap
         .create(JavaArchive.class)
         .addClass(TestAggregate.class)
@@ -41,7 +66,7 @@ final class OperatonAdditionalKeysApplication {
         .addClass(TestWorkflowService.class)
         .addClass(OperatonExclusiveAcquisitionKeys.class)
         .addClass(OperatonAdditionalKeysApplication.class)
-        .addAsServiceProvider(OperatonAdditionalKeys.class, OperatonExclusiveAcquisitionKeys.class)
+        .addAsServiceProvider(OperatonAdditionalKeys.class, implementations)
         .addAsResource("additional-keys/%s.yaml".formatted(configuration), "application.yaml")
         .addAsResource("c7-test/processes/test-process.bpmn", "c7-test/processes/test-process.bpmn")
         .addAsResource("workflow-module-descriptor/workflow-module", "META-INF/workflow-module");
