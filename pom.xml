@@ -86,7 +86,7 @@
          the report -->
     <coverage.rule>90</coverage.rule>
     <spi-for-java.version>2.0.0</spi-for-java.version>
-    <adapter-platform.version>2.0.0</adapter-platform.version>
+    <adapter-platform.version>2.0.1-SNAPSHOT</adapter-platform.version>
     <!-- The Operaton version this adapter is built and tested with. Renovate raises the patch
          on its own, a new minor needs a person (see decision 4 in the repository's
          DECISIONS.md). An application must not set another minor: the adapter uses engine
