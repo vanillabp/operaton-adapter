@@ -1089,6 +1089,15 @@ recipeList:
       caseSensitive: true
       regex: true
       filePattern: '**/engine-extension-keys/application.yaml'
+  # Some tests name SPIN's engine plugin in a string, as the value of the key
+  # 'engine-plugins.<name>.plugin-class'. Operaton's recipe renames that string in most of
+  # them, but not in a test which also imports Camunda types of its own, and the start then
+  # ends with "is not on the classpath".
+  - org.openrewrite.text.FindAndReplace:
+      find: org.camunda.spin.plugin.impl.SpinProcessEnginePlugin
+      replace: org.operaton.spin.plugin.impl.SpinProcessEnginePlugin
+      caseSensitive: true
+      filePattern: '**/*.java'
 ---
 type: specs.openrewrite.org/v1beta/recipe
 name: io.vanillabp.operaton.DecisionsOfTheCamunda7Adapter
