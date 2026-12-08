@@ -103,6 +103,9 @@ recipeList:
       oldFullyQualifiedTypeName: io.vanillabp.camunda7.engine.Camunda7HistoryLevel
       newFullyQualifiedTypeName: io.vanillabp.camunda7.engine.OperatonHistoryLevel
   - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: io.vanillabp.camunda7.engine.Camunda7HistoryTimeToLive
+      newFullyQualifiedTypeName: io.vanillabp.camunda7.engine.OperatonHistoryTimeToLive
+  - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: io.vanillabp.camunda7.engine.Camunda7IdGenerator
       newFullyQualifiedTypeName: io.vanillabp.camunda7.engine.OperatonIdGenerator
   - org.openrewrite.java.ChangeType:
@@ -358,6 +361,9 @@ recipeList:
       oldFullyQualifiedTypeName: io.vanillabp.camunda7.engine.Camunda7HistoryLevelTest
       newFullyQualifiedTypeName: io.vanillabp.camunda7.engine.OperatonHistoryLevelTest
   - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: io.vanillabp.camunda7.engine.Camunda7HistoryTimeToLiveTest
+      newFullyQualifiedTypeName: io.vanillabp.camunda7.engine.OperatonHistoryTimeToLiveTest
+  - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: io.vanillabp.camunda7.engine.Camunda7IdGeneratorTest
       newFullyQualifiedTypeName: io.vanillabp.camunda7.engine.OperatonIdGeneratorTest
   - org.openrewrite.java.ChangeType:
@@ -493,6 +499,9 @@ recipeList:
       oldFullyQualifiedTypeName: io.vanillabp.camunda7.it.Camunda7HandlersOfTheOwnVersionIT
       newFullyQualifiedTypeName: io.vanillabp.camunda7.it.OperatonHandlersOfTheOwnVersionIT
   - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: io.vanillabp.camunda7.it.Camunda7JavaTimeInSpinJsonIT
+      newFullyQualifiedTypeName: io.vanillabp.camunda7.it.OperatonJavaTimeInSpinJsonIT
+  - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: io.vanillabp.camunda7.it.Camunda7JobExecutorLifecycleIT
       newFullyQualifiedTypeName: io.vanillabp.camunda7.it.OperatonJobExecutorLifecycleIT
   - org.openrewrite.java.ChangeType:
@@ -531,6 +540,9 @@ recipeList:
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: io.vanillabp.camunda7.it.Camunda7OptimisticLockingCollisionIT
       newFullyQualifiedTypeName: io.vanillabp.camunda7.it.OperatonOptimisticLockingCollisionIT
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: io.vanillabp.camunda7.it.Camunda7OwnJavaTimeVariablesInSpinIT
+      newFullyQualifiedTypeName: io.vanillabp.camunda7.it.OperatonOwnJavaTimeVariablesInSpinIT
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: io.vanillabp.camunda7.it.Camunda7ParamTypesIT
       newFullyQualifiedTypeName: io.vanillabp.camunda7.it.OperatonParamTypesIT
@@ -637,8 +649,17 @@ recipeList:
       oldFullyQualifiedTypeName: io.vanillabp.camunda7.quarkus.Camunda7ForkOnTheSameTablesTest
       newFullyQualifiedTypeName: io.vanillabp.camunda7.quarkus.OperatonForkOnTheSameTablesTest
   - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: io.vanillabp.camunda7.quarkus.Camunda7HistoryTimeToLivePartOfADayTest
+      newFullyQualifiedTypeName: io.vanillabp.camunda7.quarkus.OperatonHistoryTimeToLivePartOfADayTest
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: io.vanillabp.camunda7.quarkus.Camunda7HistoryTimeToLiveWithoutUnitTest
+      newFullyQualifiedTypeName: io.vanillabp.camunda7.quarkus.OperatonHistoryTimeToLiveWithoutUnitTest
+  - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: io.vanillabp.camunda7.quarkus.Camunda7IdGeneratorTest
       newFullyQualifiedTypeName: io.vanillabp.camunda7.quarkus.OperatonIdGeneratorTest
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: io.vanillabp.camunda7.quarkus.Camunda7JavaTimeInSpinTest
+      newFullyQualifiedTypeName: io.vanillabp.camunda7.quarkus.OperatonJavaTimeInSpinTest
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: io.vanillabp.camunda7.quarkus.Camunda7JobExecutorDefaultsTest
       newFullyQualifiedTypeName: io.vanillabp.camunda7.quarkus.OperatonJobExecutorDefaultsTest
@@ -678,6 +699,9 @@ recipeList:
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: io.vanillabp.camunda7.quarkus.Camunda7OnlyANamedDataSourceTest
       newFullyQualifiedTypeName: io.vanillabp.camunda7.quarkus.OperatonOnlyANamedDataSourceTest
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: io.vanillabp.camunda7.quarkus.Camunda7OwnJavaTimeVariablesInSpinTest
+      newFullyQualifiedTypeName: io.vanillabp.camunda7.quarkus.OperatonOwnJavaTimeVariablesInSpinTest
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: io.vanillabp.camunda7.quarkus.Camunda7PluginAllowedToChangeAnAdapterSettingTest
       newFullyQualifiedTypeName: io.vanillabp.camunda7.quarkus.OperatonPluginAllowedToChangeAnAdapterSettingTest
@@ -928,6 +952,9 @@ recipeList:
       oldFullyQualifiedTypeName: io.vanillabp.camunda7.springboot.it.Camunda7EngineHolderTest
       newFullyQualifiedTypeName: io.vanillabp.camunda7.springboot.it.OperatonEngineHolderTest
   - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: io.vanillabp.camunda7.springboot.it.Camunda7HistoryTimeToLiveTest
+      newFullyQualifiedTypeName: io.vanillabp.camunda7.springboot.it.OperatonHistoryTimeToLiveTest
+  - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: io.vanillabp.camunda7.springboot.it.Camunda7IdGeneratorKeyTest
       newFullyQualifiedTypeName: io.vanillabp.camunda7.springboot.it.OperatonIdGeneratorKeyTest
   - org.openrewrite.java.ChangeType:
@@ -1062,6 +1089,15 @@ recipeList:
       caseSensitive: true
       regex: true
       filePattern: '**/engine-extension-keys/application.yaml'
+  # Some tests name SPIN's engine plugin in a string, as the value of the key
+  # 'engine-plugins.<name>.plugin-class'. Operaton's recipe renames that string in most of
+  # them, but not in a test which also imports Camunda types of its own, and the start then
+  # ends with "is not on the classpath".
+  - org.openrewrite.text.FindAndReplace:
+      find: org.camunda.spin.plugin.impl.SpinProcessEnginePlugin
+      replace: org.operaton.spin.plugin.impl.SpinProcessEnginePlugin
+      caseSensitive: true
+      filePattern: '**/*.java'
 ---
 type: specs.openrewrite.org/v1beta/recipe
 name: io.vanillabp.operaton.DecisionsOfTheCamunda7Adapter
