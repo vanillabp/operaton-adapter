@@ -86,14 +86,26 @@
     <coverage.rule>90</coverage.rule>
     <spi-for-java.version>2.0.0</spi-for-java.version>
     <adapter-platform.version>2.0.1</adapter-platform.version>
-    <!-- The Operaton version this adapter is built and tested with. Renovate raises the patch
-         on its own, a new minor needs a person (see decision 4 in the repository's
-         DECISIONS.md). An application must not set another minor: the adapter uses engine
-         classes under '.impl.', which Operaton may change in any minor. -->
+    <!-- The Operaton version this adapter is built and tested with. Neither the Spring Boot BOM
+         nor the Quarkus BOM manages it, so its version stands here, where the modules of both
+         platforms see it. It stays here in any case, because bin/sync-from-camunda7.sh reads it
+         and writes it into every sync. Renovate raises the patch on its own, a new minor needs
+         a person (see decision 4 in the repository's DECISIONS.md). An application must not set
+         another minor: the adapter uses engine classes under '.impl.', which Operaton may change
+         in any minor. -->
     <operaton.version>2.2.2</operaton.version>
+    <!-- A pin of our own, although Spring Boot manages Lombok: the Quarkus BOM does not, and
+         this root POM imports no platform BOM. The compiler's annotationProcessorPaths below
+         need a version in every module, the shared core and the Quarkus modules included, so
+         the version has to stand here. Keep it at the version Spring Boot manages. It can go
+         once the Quarkus BOM manages Lombok as well, and the compiler takes the version from
+         each module's dependencyManagement (annotationProcessorPathsUseDepMgmt). -->
     <lombok.version>1.18.48</lombok.version>
-    <!-- the engine's StrongUuidGenerator needs it, and camunda-engine declares it 'provided'.
-         The version is the one camunda-engine is built against, so it moves only with the engine -->
+    <!-- The engine's StrongUuidGenerator needs it, and the engine declares it 'provided'. No
+         platform BOM manages it. The version is the one the engine is built against, so it
+         moves only with the engine. The forks of this adapter set their own value of this
+         property in the root POM when they sync, so it stays here. It can go once the engine
+         brings it at compile scope. -->
     <java-uuid-generator.version>5.2.0</java-uuid-generator.version>
   </properties>
 
