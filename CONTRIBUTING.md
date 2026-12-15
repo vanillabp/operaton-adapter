@@ -164,7 +164,11 @@ name, and the two clash in the merge.
 
 ### Running a sync
 
-Do this when the Camunda 7 adapter has a release, or when `main` there has a change you want here.
+The workflow `sync-from-camunda7.yaml` runs steps 1 and 2 every night against `main` of the Camunda
+7 adapter, and on demand with any commit or tag. When the result changed, it pushes `generated` and
+opens a pull request into `main`. Steps 3 to 5 are then work on that pull request. By hand, for a
+release of the Camunda 7 adapter or a change on `main` there you want here before the night, it
+goes like this:
 
 1. Check out `main` of this repository, clean, and run the script with the Camunda 7 commit or tag:
 
