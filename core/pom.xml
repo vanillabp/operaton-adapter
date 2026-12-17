@@ -118,7 +118,7 @@
       <artifactId>slf4j-api</artifactId>
     </dependency>
     <!-- the adapter gives the engine the StrongUuidGenerator, as Camunda's Spring Boot starter
-         did in version 1. camunda-engine declares the library 'provided', so it does not come
+         did in version 1. operaton-engine declares the library 'provided', so it does not come
          along with the engine. Our code names only the class of the engine, so
          'dependency:analyze' calls this jar unused. -->
     <dependency>
