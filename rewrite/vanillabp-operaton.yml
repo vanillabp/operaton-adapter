@@ -1100,6 +1100,60 @@ recipeList:
       replace: org.operaton.spin.plugin.impl.SpinProcessEnginePlugin
       caseSensitive: true
       filePattern: '**/*.java'
+  # The release jars of the engine which the root POM tells 'dependency:analyze' to ignore.
+  # Operaton's recipe renames the coordinates of a dependency, but these entries are plain
+  # text. The tests of the Spring Boot module also run Camunda's starter of the external task
+  # client, so Camunda's client stays on the list next to Operaton's. jakarta.el-api joins
+  # them, because Operaton's 'juel' depends on it instead of carrying its own copy. The text
+  # written here is the same as on main, so a sync and main change these lines alike.
+  - org.openrewrite.text.FindAndReplace:
+      find: '<ignoredUsedUndeclaredDependency>org\.camunda\.(bpm\.model|bpm\.juel|bpm\.dmn|commons):\*</ignoredUsedUndeclaredDependency>'
+      replace: '<ignoredUsedUndeclaredDependency>org.operaton.$1:*</ignoredUsedUndeclaredDependency>'
+      caseSensitive: true
+      regex: true
+      filePattern: 'pom.xml'
+  - org.openrewrite.text.FindAndReplace:
+      find: '<ignoredUsedUndeclaredDependency>org.camunda.spin:camunda-spin-core</ignoredUsedUndeclaredDependency>'
+      replace: '<ignoredUsedUndeclaredDependency>org.operaton.spin:operaton-spin-core</ignoredUsedUndeclaredDependency>'
+      caseSensitive: true
+      filePattern: 'pom.xml'
+  - org.openrewrite.text.FindAndReplace:
+      find: '<ignoredUsedUndeclaredDependency>org.camunda.bpm:camunda-external-task-client</ignoredUsedUndeclaredDependency>'
+      replace: |-
+        <ignoredUsedUndeclaredDependency>org.operaton.bpm:operaton-external-task-client</ignoredUsedUndeclaredDependency>
+                      <!-- The tests of the Spring Boot module also run Camunda's starter of the external task
+                           client, which brings Camunda's client at the same version. -->
+                      <ignoredUsedUndeclaredDependency>org.camunda.bpm:camunda-external-task-client</ignoredUsedUndeclaredDependency>
+      caseSensitive: true
+      filePattern: 'pom.xml'
+  - org.openrewrite.text.FindAndReplace:
+      find: '<ignoredUsedUndeclaredDependency>org.camunda.bpm.springboot:camunda-bpm-spring-boot-starter</ignoredUsedUndeclaredDependency>'
+      replace: |-
+        <ignoredUsedUndeclaredDependency>org.operaton.bpm.springboot:operaton-bpm-spring-boot-starter</ignoredUsedUndeclaredDependency>
+                      <!-- Camunda brings its own copy of the expression language API in its 'juel' jar.
+                           Operaton's 'juel' depends on this API instead, at the version the engine
+                           needs, so the API takes the copy's place here. -->
+                      <ignoredUsedUndeclaredDependency>jakarta.el:jakarta.el-api</ignoredUsedUndeclaredDependency>
+      caseSensitive: true
+      filePattern: 'pom.xml'
+  # The jars of the engine and of the starter where comments and documentation name them.
+  # Operaton's recipe renames them only as Maven coordinates. A longer name such as
+  # 'camunda-engine-spring-6' is not touched here.
+  - org.openrewrite.text.FindAndReplace:
+      find: 'org\.camunda\.bpm:camunda-engine(?![-\w])'
+      replace: 'org.operaton.bpm:operaton-engine'
+      caseSensitive: true
+      regex: true
+  - org.openrewrite.text.FindAndReplace:
+      find: '\bcamunda-engine(?![-\w])'
+      replace: 'operaton-engine'
+      caseSensitive: true
+      regex: true
+  - org.openrewrite.text.FindAndReplace:
+      find: '\bcamunda-bpm-spring-boot-starter(?![-\w])'
+      replace: 'operaton-bpm-spring-boot-starter'
+      caseSensitive: true
+      regex: true
 ---
 type: specs.openrewrite.org/v1beta/recipe
 name: io.vanillabp.operaton.DecisionsOfTheCamunda7Adapter

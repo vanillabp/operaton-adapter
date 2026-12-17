@@ -211,6 +211,13 @@
       <artifactId>jackson-datatype-jdk8</artifactId>
       <scope>test</scope>
     </dependency>
+    <!-- Operaton annotates its delegate interfaces with JSpecify. The class loader test puts the
+         jar on the class path of the delegate it compiles. -->
+    <dependency>
+      <groupId>org.jspecify</groupId>
+      <artifactId>jspecify</artifactId>
+      <scope>test</scope>
+    </dependency>
   </dependencies>
 
   <build>

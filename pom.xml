@@ -258,16 +258,23 @@
                  same release which the module declares, at the same version, so they cannot
                  leave on their own. Declaring them as well would write the version of the
                  engine into more places, and the sync of every adapter for a fork of Camunda 7
-                 would have to rename each of them. A module still declares 'camunda-engine'
+                 would have to rename each of them. A module still declares 'operaton-engine'
                  itself where it uses the engine. -->
             <ignoredUsedUndeclaredDependencies>
-              <ignoredUsedUndeclaredDependency>org.camunda.bpm.model:*</ignoredUsedUndeclaredDependency>
-              <ignoredUsedUndeclaredDependency>org.camunda.bpm.juel:*</ignoredUsedUndeclaredDependency>
-              <ignoredUsedUndeclaredDependency>org.camunda.bpm.dmn:*</ignoredUsedUndeclaredDependency>
-              <ignoredUsedUndeclaredDependency>org.camunda.commons:*</ignoredUsedUndeclaredDependency>
-              <ignoredUsedUndeclaredDependency>org.camunda.spin:camunda-spin-core</ignoredUsedUndeclaredDependency>
+              <ignoredUsedUndeclaredDependency>org.operaton.bpm.model:*</ignoredUsedUndeclaredDependency>
+              <ignoredUsedUndeclaredDependency>org.operaton.bpm.juel:*</ignoredUsedUndeclaredDependency>
+              <ignoredUsedUndeclaredDependency>org.operaton.bpm.dmn:*</ignoredUsedUndeclaredDependency>
+              <ignoredUsedUndeclaredDependency>org.operaton.commons:*</ignoredUsedUndeclaredDependency>
+              <ignoredUsedUndeclaredDependency>org.operaton.spin:operaton-spin-core</ignoredUsedUndeclaredDependency>
+              <ignoredUsedUndeclaredDependency>org.operaton.bpm:operaton-external-task-client</ignoredUsedUndeclaredDependency>
+              <!-- The tests of the Spring Boot module also run Camunda's starter of the external task
+                   client, which brings Camunda's client at the same version. -->
               <ignoredUsedUndeclaredDependency>org.camunda.bpm:camunda-external-task-client</ignoredUsedUndeclaredDependency>
-              <ignoredUsedUndeclaredDependency>org.camunda.bpm.springboot:camunda-bpm-spring-boot-starter</ignoredUsedUndeclaredDependency>
+              <ignoredUsedUndeclaredDependency>org.operaton.bpm.springboot:operaton-bpm-spring-boot-starter</ignoredUsedUndeclaredDependency>
+              <!-- Camunda brings its own copy of the expression language API in its 'juel' jar.
+                   Operaton's 'juel' depends on this API instead, at the version the engine
+                   needs, so the API takes the copy's place here. -->
+              <ignoredUsedUndeclaredDependency>jakarta.el:jakarta.el-api</ignoredUsedUndeclaredDependency>
             </ignoredUsedUndeclaredDependencies>
           </configuration>
         </plugin>
