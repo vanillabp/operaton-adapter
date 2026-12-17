@@ -1149,11 +1149,15 @@ recipeList:
       replace: 'operaton-engine'
       caseSensitive: true
       regex: true
+  # Only in the web applications module, whose starter does bring Operaton's starter along. The
+  # Spring Boot module says why it does not use Camunda's starter: it is built for Spring Boot 3.5.
+  # Operaton's starter is built for Spring Boot 4, so that sentence must keep naming Camunda's.
   - org.openrewrite.text.FindAndReplace:
       find: '\bcamunda-bpm-spring-boot-starter(?![-\w])'
       replace: 'operaton-bpm-spring-boot-starter'
       caseSensitive: true
       regex: true
+      filePattern: 'spring-boot-webapps/pom.xml'
 ---
 type: specs.openrewrite.org/v1beta/recipe
 name: io.vanillabp.operaton.DecisionsOfTheCamunda7Adapter
