@@ -9,7 +9,7 @@ The `README.md` at the repository root describes the repository for contributors
 
 Plain Java, with **no Spring or Quarkus imports**. This module implements the VanillaBP
 adapter SPI (`io.vanillabp:vanillabp-adapter-spi`), the interface an adapter offers to VanillaBP.
-It does so on top of the Operaton engine (`org.camunda.bpm:camunda-engine`, which also brings
+It does so on top of the Operaton engine (`org.operaton.bpm:operaton-engine`, which also brings
 `org.camunda.bpm.model:camunda-bpmn-model`). Everything specific to the BPMS (the process engine)
 belongs here. The `spring-boot` module only creates these objects and registers them.
 
