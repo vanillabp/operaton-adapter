@@ -18,7 +18,7 @@ import io.vanillabp.integration.test.utils.SuppressOutputExtension;
  * <p>
  * A modeller draws <code>standardLoopCharacteristics</code> to repeat ONE activity while a
  * condition holds. An earlier BPMN analysis said Operaton implements it. It does not. In
- * <code>camunda-engine</code> the string appears only in the BPMN schema file the jar ships,
+ * <code>operaton-engine</code> the string appears only in the BPMN schema file the jar ships,
  * in no class. And <code>BpmnParse</code> reads <code>multiInstanceLoopCharacteristics</code>
  * alone. The run below shows the same from the outside. The loop condition is
  * <code>${true}</code> and the loop maximum is 3. Still the model deploys, the activity runs
