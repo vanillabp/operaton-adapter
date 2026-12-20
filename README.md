@@ -183,6 +183,23 @@ share one set of tables. That holds across adapter types, too: an `operaton` id 
 on the same datasource without a `table-prefix` stop the start with a message which names both ids
 (decision 47 in the Camunda 7 adapter's DECISIONS.md). `OperatonSideBySideWithCamunda7IT` tests it.
 
+**On Quarkus, at most one of the two datasources may be without XA.** An engine on a named
+datasource (`data-source-name`) shares its transactions with the application's datasource. Its job
+loads and saves the workflow aggregate there, and the outbox and the delivery log write there.
+Narayana, the transaction manager, takes in only one datasource without XA per transaction. If
+neither side uses XA, the task handler runs, but then the engine's job rolls back with
+`Exception in association of connection to existing transaction`. A start through the outbox fails
+the same way.
+So make the engine's datasource an XA datasource (`quarkus.datasource.<name>.jdbc.transactions: xa`).
+Making the application's datasource an XA datasource works as well. The JDBC driver has to support
+XA. If neither is XA, the boot stops and names both keys. An application whose only datasource is
+the engine's needs no XA, because each transaction has one datasource then.
+`OperatonNamedDataSourceWithoutXaTest` tests the message. `OperatonXaOnTheApplicationDataSourceTest`
+and `OperatonOnlyANamedDataSourceTest` run a workflow to its end in the two setups which need no
+change. The rule comes from the Camunda 7 adapter, and its
+[README](https://github.com/vanillabp/camunda7-adapter#readme) shows an example with two
+datasources.
+
 An engine plugin is named by its Operaton class, for example SPIN:
 
 ```yaml
@@ -267,7 +284,9 @@ supported.
 
 ## Migrating from Camunda 7
 
-There are two ways, and both keep the BPMN models as they are.
+There are two ways, and both keep the BPMN models as they are. An application which still runs
+on the Camunda 7 adapter of VanillaBP 1 also reads [`UPGRADE.md`](./UPGRADE.md). It points to the
+upgrade guide of the Camunda 7 adapter and names what differs here.
 
 ### Side by side
 
