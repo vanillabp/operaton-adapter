@@ -284,7 +284,9 @@ supported.
 
 ## Migrating from Camunda 7
 
-There are two ways, and both keep the BPMN models as they are.
+There are two ways, and both keep the BPMN models as they are. An application which still runs
+on the Camunda 7 adapter of VanillaBP 1 also reads [`UPGRADE.md`](./UPGRADE.md). It points to the
+upgrade guide of the Camunda 7 adapter and names what differs here.
 
 ### Side by side
 
