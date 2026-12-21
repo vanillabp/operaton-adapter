@@ -20,6 +20,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.io.TempDir;
 import org.operaton.bpm.engine.ProcessEngine;
+import org.operaton.bpm.engine.delegate.DelegateExecution;
 import org.operaton.bpm.engine.delegate.JavaDelegate;
 import org.operaton.bpm.engine.impl.cfg.ProcessEngineConfigurationImpl;
 import org.operaton.bpm.model.bpmn.Bpmn;
@@ -139,15 +140,19 @@ public class OperatonApplicationClassLoaderIT {
             """
                 package hidden;
 
-                public class HiddenDelegate implements org.operaton.bpm.engine.delegate.JavaDelegate {
+                public class HiddenDelegate implements %s {
 
                   @Override
-                  public void execute(org.operaton.bpm.engine.delegate.DelegateExecution execution) {
+                  public void execute(%s execution) {
                     execution.setVariable("calledBy", getClass().getName());
                   }
 
                 }
-                """);
+                """
+                // the names come from the classes, so the source names the engine's own
+                // package in a fork of Camunda 7 as well. A rename of the sources does not
+                // look into this text
+                .formatted(JavaDelegate.class.getName(), DelegateExecution.class.getName()));
     final var engineJar = Path
         .of(JavaDelegate.class
             .getProtectionDomain()

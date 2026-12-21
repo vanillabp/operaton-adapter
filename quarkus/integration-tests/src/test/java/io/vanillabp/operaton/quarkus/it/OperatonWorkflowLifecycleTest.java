@@ -110,7 +110,6 @@ public class OperatonWorkflowLifecycleTest {
 
   }
 
-  @SuppressWarnings("unchecked")
   private static Map<String, Object> post(
       final String path) {
 
@@ -119,7 +118,8 @@ public class OperatonWorkflowLifecycleTest {
         .then()
         .statusCode(200)
         .extract()
-        .as(Map.class);
+        .jsonPath()
+        .getMap("$");
 
   }
 
@@ -133,13 +133,12 @@ public class OperatonWorkflowLifecycleTest {
 
   }
 
-  @SuppressWarnings("unchecked")
   private static Map<String, Object> object(
       final String path) {
 
-    // read with JsonPath, not with Jackson: Operaton's FEEL engine brings
-    // jackson-module-scala, RestAssured registers every Jackson module it finds, and a JSON
-    // array would then arrive as a Scala list, which is no java.util.List
+    // read with JsonPath, not with Jackson. Jackson turns a JSON array into whatever list
+    // the Jackson modules on the class path say, and a module for Scala makes it a Scala
+    // list, which is no java.util.List
     return api()
         .get(path)
         .then()

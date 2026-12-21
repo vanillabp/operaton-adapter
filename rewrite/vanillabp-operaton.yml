@@ -193,6 +193,9 @@ recipeList:
       oldFullyQualifiedTypeName: io.vanillabp.camunda7.wiring.Camunda7DeploymentSource
       newFullyQualifiedTypeName: io.vanillabp.camunda7.wiring.OperatonDeploymentSource
   - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: io.vanillabp.camunda7.wiring.Camunda7ExtensionElements
+      newFullyQualifiedTypeName: io.vanillabp.camunda7.wiring.OperatonExtensionElements
+  - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: io.vanillabp.camunda7.wiring.Camunda7ListenerNotification
       newFullyQualifiedTypeName: io.vanillabp.camunda7.wiring.OperatonListenerNotification
   - org.openrewrite.java.ChangeType:
@@ -382,6 +385,9 @@ recipeList:
       oldFullyQualifiedTypeName: io.vanillabp.camunda7.engine.Camunda7MessageNamedByExpressionTest
       newFullyQualifiedTypeName: io.vanillabp.camunda7.engine.OperatonMessageNamedByExpressionTest
   - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: io.vanillabp.camunda7.engine.Camunda7NextDueJobQueryTest
+      newFullyQualifiedTypeName: io.vanillabp.camunda7.engine.OperatonNextDueJobQueryTest
+  - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: io.vanillabp.camunda7.engine.Camunda7TablePrefixEngineBehaviourTest
       newFullyQualifiedTypeName: io.vanillabp.camunda7.engine.OperatonTablePrefixEngineBehaviourTest
   - org.openrewrite.java.ChangeType:
@@ -480,6 +486,9 @@ recipeList:
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: io.vanillabp.camunda7.it.Camunda7CallByExpressionIT
       newFullyQualifiedTypeName: io.vanillabp.camunda7.it.OperatonCallByExpressionIT
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: io.vanillabp.camunda7.it.Camunda7CalledProcessWithItsOwnAggregateIT
+      newFullyQualifiedTypeName: io.vanillabp.camunda7.it.OperatonCalledProcessWithItsOwnAggregateIT
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: io.vanillabp.camunda7.it.Camunda7DeclaredIdRuntimeIT
       newFullyQualifiedTypeName: io.vanillabp.camunda7.it.OperatonDeclaredIdRuntimeIT

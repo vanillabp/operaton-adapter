@@ -15,7 +15,7 @@ import org.springframework.core.env.MapPropertySource;
  * <p>
  * That auto-configuration always builds a {@code ProcessEngineFactoryBean}. So an
  * application would end up with two engines on one datasource. One is the engine VanillaBP
- * built and configured. The other is one Operaton built from <code>operaton.bpm.*</code>.
+ * built and configured. The other is one the starter builds from its own keys.
  * Both would run a job executor, and the second one would take the jobs of the first. The
  * webapps themselves do not need it. They find engines through the
  * {@code RuntimeContainerDelegate}, and {@link OperatonWebappsRegistration} registers
@@ -39,12 +39,12 @@ public class OperatonWebappsEnvironmentPostProcessor implements EnvironmentPostP
   }
 
   /**
-   * Taken from Operaton's own properties class rather than written out. Operaton reads
-   * <code>operaton.bpm.enabled</code>, and it ignores the <code>camunda.bpm.enabled</code>
-   * of the Camunda 7 adapter, so a constant written as text was the one place where the
-   * generated code switched nothing off.
+   * The key which switches the starter's engine auto-configuration on or off, here
+   * <code>operaton.bpm.enabled</code>. It is built from the prefix of the starter's own
+   * properties class and not written as text. A fork of Camunda 7 renames that class, and its
+   * starter reads the key under its own prefix.
    */
-  static final String OPERATON_BPM_ENABLED = OperatonBpmProperties.PREFIX
+  static final String ENGINE_ENABLED_KEY = OperatonBpmProperties.PREFIX
       + ".enabled";
 
   /**
@@ -59,7 +59,7 @@ public class OperatonWebappsEnvironmentPostProcessor implements EnvironmentPostP
       final ConfigurableEnvironment environment,
       final SpringApplication application) {
 
-    final var configured = environment.getProperty(OPERATON_BPM_ENABLED);
+    final var configured = environment.getProperty(ENGINE_ENABLED_KEY);
 
     if (Boolean.parseBoolean(configured)) {
 
@@ -70,7 +70,7 @@ public class OperatonWebappsEnvironmentPostProcessor implements EnvironmentPostP
               datasource, whose job executor would acquire the jobs of the first one. \
               Remove the property (the webapps do not need it) and configure the engine \
               at 'vanillabp.adapters.<id>.*' instead."""
-              .formatted(OPERATON_BPM_ENABLED));
+              .formatted(ENGINE_ENABLED_KEY));
 
     }
 
@@ -82,7 +82,7 @@ public class OperatonWebappsEnvironmentPostProcessor implements EnvironmentPostP
     environment
         .getPropertySources()
         .addLast(new MapPropertySource(
-            PROPERTY_SOURCE_NAME, Map.of(OPERATON_BPM_ENABLED, "false")));
+            PROPERTY_SOURCE_NAME, Map.of(ENGINE_ENABLED_KEY, "false")));
 
   }
 

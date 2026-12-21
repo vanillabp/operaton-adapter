@@ -39,7 +39,7 @@ import io.vanillabp.operaton.wiring.OperatonAllowListenersResolver;
 import io.vanillabp.operaton.wiring.OperatonCallActivities;
 import io.vanillabp.operaton.wiring.OperatonConfiguredTenant;
 import io.vanillabp.operaton.wiring.OperatonDeploymentSource;
-import io.vanillabp.operaton.wiring.OperatonExtensionNamespaces;
+import io.vanillabp.operaton.wiring.OperatonExtensionElements;
 import io.vanillabp.operaton.wiring.OperatonListeners;
 import io.vanillabp.operaton.wiring.OperatonProcessVersions;
 import io.vanillabp.operaton.wiring.OperatonScoping;
@@ -1545,9 +1545,9 @@ public class OperatonDeploymentService implements AdapterDeploymentService<BpmnM
       final OperatonProcessingContext context) {
     serviceLikeTasksOf(model, scopedBpmnProcessId)
         .forEach(task -> {
-          final var delegateExpression = OperatonExtensionNamespaces.attributeOf(task, "delegateExpression");
-          final var expression = OperatonExtensionNamespaces.attributeOf(task, "expression");
-          final var topic = OperatonExtensionNamespaces.attributeOf(task, "topic");
+          final var delegateExpression = OperatonExtensionElements.attributeOf(task, "delegateExpression");
+          final var expression = OperatonExtensionElements.attributeOf(task, "expression");
+          final var topic = OperatonExtensionElements.attributeOf(task, "topic");
           if ((topic != null) && !topic.isBlank()) {
             if (connectables == null) {
               // the refusal below is about a model which is being DEPLOYED. This model
@@ -1600,7 +1600,7 @@ public class OperatonDeploymentService implements AdapterDeploymentService<BpmnM
           // @WorkflowTask method would make DMN unusable on this adapter. A business rule
           // task wired by an expression is an ordinary VanillaBP task. It falls through to
           // the branches below
-          final var decisionRef = OperatonExtensionNamespaces.attributeOf(task, "decisionRef");
+          final var decisionRef = OperatonExtensionElements.attributeOf(task, "decisionRef");
           if ((decisionRef != null) && !decisionRef.isBlank()) {
             return;
           }

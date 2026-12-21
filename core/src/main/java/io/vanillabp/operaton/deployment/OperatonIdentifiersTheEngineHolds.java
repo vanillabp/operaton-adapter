@@ -364,12 +364,13 @@ public final class OperatonIdentifiersTheEngineHolds {
       return new Holder(
           deployedByAVanillaBpAdapter
               ? heldBy
-                  + ", which a VanillaBP adapter for Operaton or Camunda 7 deployed under another name"
+                  + ", which a VanillaBP adapter of the Camunda 7 family deployed under another name"
               : heldBy
                   + ", which nothing of this workflow module deployed",
-          // a source which names an Operaton adapter of VanillaBP may be this very
-          // application. Another adapter id is what a migration between two engines looks
-          // like. And another workflow module of the application writes its own name, too
+          // a source which names a VanillaBP adapter may be this very application. The
+          // adapters of the Camunda 7 family write the same form on the same tables. Another
+          // adapter id is what a migration between two engines looks like. And another
+          // workflow module of the application writes its own name, too
           !deployedByAVanillaBpAdapter);
 
     }
