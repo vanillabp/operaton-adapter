@@ -1,0 +1,10 @@
+{
+  "properties": [
+    {
+      "name": "vanillabp.adapters.operaton.job-executor.acquire-with-skip-locked",
+      "type": "java.lang.Boolean",
+      "description": "Whether the job executor fetches its jobs with 'FOR UPDATE SKIP LOCKED', Operaton's 'jobExecutorAcquireWithSkipLocked'. The query then skips the jobs which another engine on the same database is locking at that moment, so several engines fetch different jobs. Operaton skips only jobs modelled with 'operaton:exclusive=\"false\"'. Exclusive jobs, the default, are fetched as without the key. It works together with 'sleep-until-something-is-due'. Only the adapter level exists, because the setting belongs to the engine.",
+      "defaultValue": false
+    }
+  ]
+}

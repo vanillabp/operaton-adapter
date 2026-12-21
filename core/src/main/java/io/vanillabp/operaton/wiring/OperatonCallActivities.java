@@ -4,6 +4,7 @@ import java.util.stream.Stream;
 
 import org.operaton.bpm.engine.delegate.DelegateExecution;
 import org.operaton.bpm.model.bpmn.BpmnModelInstance;
+import org.operaton.bpm.model.bpmn.impl.BpmnModelConstants;
 import org.operaton.bpm.model.bpmn.instance.CallActivity;
 import org.operaton.bpm.model.bpmn.instance.ExtensionElements;
 import org.operaton.bpm.model.bpmn.instance.FlowElement;
@@ -121,13 +122,13 @@ public final class OperatonCallActivities {
           if (passesBusinessKeyAlready(callActivity)) {
             return;
           }
-          // in the namespace of the modeller's own mappings, or an engine with two
-          // namespaces would read only this one
-          final var businessKeyIn = OperatonExtensionElements
+          // in the namespace of the modeller's own mappings, or the engine would read only
+          // this one (see decision 2 in the repository's DECISIONS.md)
+          final var businessKeyIn = OperatonExtensionNamespaces
               .newChildOf(model, extensionElementsOf(model, callActivity), OperatonIn.class);
-          OperatonExtensionElements.setAttribute(
-              businessKeyIn, org.operaton.bpm.model.bpmn.impl.BpmnModelConstants.OPERATON_ATTRIBUTE_BUSINESS_KEY,
-              PARENT_BUSINESS_KEY_EXPRESSION);
+          OperatonExtensionNamespaces
+              .setAttribute(businessKeyIn, BpmnModelConstants.OPERATON_ATTRIBUTE_BUSINESS_KEY,
+                  PARENT_BUSINESS_KEY_EXPRESSION);
           log.debug(
               "Operaton: call activity '{}' of BPMN process '{}' (workflow module '{}') passes the "
                   + "business key to '{}' - both work on the same workflow aggregate",
@@ -378,14 +379,12 @@ public final class OperatonCallActivities {
     if (continuesTheCallersWorkflowAggregate(callActivity)) {
       return;
     }
-    final var property = OperatonExtensionElements
+    final var property = OperatonExtensionNamespaces
         .newChildOf(model, propertiesContainerOf(model, callActivity), OperatonProperty.class);
-    OperatonExtensionElements.setAttribute(
-        property, org.operaton.bpm.model.bpmn.impl.BpmnModelConstants.OPERATON_ATTRIBUTE_NAME,
-        SAME_WORKFLOW_AGGREGATE_PROPERTY);
-    OperatonExtensionElements.setAttribute(
-        property, org.operaton.bpm.model.bpmn.impl.BpmnModelConstants.OPERATON_ATTRIBUTE_VALUE,
-        Boolean.TRUE.toString());
+    OperatonExtensionNamespaces
+        .setAttribute(property, BpmnModelConstants.OPERATON_ATTRIBUTE_NAME, SAME_WORKFLOW_AGGREGATE_PROPERTY);
+    OperatonExtensionNamespaces
+        .setAttribute(property, BpmnModelConstants.OPERATON_ATTRIBUTE_VALUE, Boolean.TRUE.toString());
 
   }
 
@@ -417,7 +416,7 @@ public final class OperatonCallActivities {
     if (!existing.isEmpty()) {
       return existing.getFirst();
     }
-    return OperatonExtensionElements.newChildOf(model, extensionElements, OperatonProperties.class);
+    return OperatonExtensionNamespaces.newChildOf(model, extensionElements, OperatonProperties.class);
 
   }
 

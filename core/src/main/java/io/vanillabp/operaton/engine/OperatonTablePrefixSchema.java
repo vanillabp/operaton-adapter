@@ -24,7 +24,7 @@ import lombok.extern.slf4j.Slf4j;
  * DB_SCHEMA_UPDATE_CREATE_DROP or DB_SCHEMA_UPDATE_TRUE, activiti will create the
  * database tables using the default names, regardless of the prefix configured
  * here."</i> The schema management runs the DDL files shipped with the engine
- * ({@code org/camunda/bpm/engine/db/create/activiti.<database>.create.<component>.sql})
+ * ({@code org/operaton/bpm/engine/db/create/activiti.<database>.create.<component>.sql})
  * statement by statement. Those statements name the tables verbatim, in every dialect.
  * {@code OperatonTablePrefixEngineBehaviourTest} records all of it.
  * <p>

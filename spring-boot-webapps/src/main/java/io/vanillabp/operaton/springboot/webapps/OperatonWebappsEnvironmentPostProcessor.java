@@ -40,7 +40,7 @@ public class OperatonWebappsEnvironmentPostProcessor implements EnvironmentPostP
 
   /**
    * The key which switches the starter's engine auto-configuration on or off, here
-   * <code>camunda.bpm.enabled</code>. It is built from the prefix of the starter's own
+   * <code>operaton.bpm.enabled</code>. It is built from the prefix of the starter's own
    * properties class and not written as text. A fork of Camunda 7 renames that class, and its
    * starter reads the key under its own prefix.
    */

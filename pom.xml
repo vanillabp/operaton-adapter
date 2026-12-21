@@ -50,6 +50,7 @@
     <module>spring-boot-webapps</module>
     <module>quarkus</module>
     <module>integration-tests</module>
+    <module>migration-tests</module>
     <module>test-coverage-report</module>
   </modules>
 
@@ -95,9 +96,13 @@
     <coverage.rule>90</coverage.rule>
     <spi-for-java.version>2.0.0</spi-for-java.version>
     <adapter-platform.version>2.0.2-SNAPSHOT</adapter-platform.version>
-    <!-- The engine this adapter is built and tested with. Neither the Spring Boot BOM nor the
-         Quarkus BOM manages it, so its version stands here, where the modules of both
-         platforms see it. It can go only if a platform BOM starts to manage the engine. -->
+    <!-- The Operaton version this adapter is built and tested with. Neither the Spring Boot BOM
+         nor the Quarkus BOM manages it, so its version stands here, where the modules of both
+         platforms see it. It stays here in any case, because bin/sync-from-camunda7.sh reads it
+         and writes it into every sync. Renovate raises the patch on its own, a new minor needs
+         a person (see decision 4 in the repository's DECISIONS.md). An application must not set
+         another minor: the adapter uses engine classes under '.impl.', which Operaton may change
+         in any minor. -->
     <operaton.version>2.2.2</operaton.version>
     <!-- A pin of our own, although Spring Boot manages Lombok: the Quarkus BOM does not, and
          this root POM imports no platform BOM. The compiler's annotationProcessorPaths below
