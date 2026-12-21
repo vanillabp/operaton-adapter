@@ -1222,6 +1222,59 @@ recipeList:
       replace: 'operaton-engine'
       caseSensitive: true
       regex: true
+  # The jar of the model API, which the README of the core names.
+  - org.openrewrite.text.FindAndReplace:
+      find: 'org.camunda.bpm.model:camunda-bpmn-model'
+      replace: 'org.operaton.bpm.model:operaton-bpmn-model'
+      caseSensitive: true
+  # The package of the engine where a string, a text block or a comment names it, also as the
+  # folder of a resource, such as 'org/camunda/bpm/engine/db/create'. Operaton's recipe renames
+  # the package only where the code uses it as a type. The other packages of Camunda stay: the
+  # adapter looks for Camunda's own starter of the external task client by its class name.
+  - org.openrewrite.text.FindAndReplace:
+      find: '\borg([./])camunda\1bpm\1engine\b'
+      replace: 'org$1operaton$1bpm$1engine'
+      caseSensitive: true
+      regex: true
+  # The tests of the Spring Boot module run both starters of the external task client: Camunda's,
+  # which reads the keys of version 1, and Operaton's, which reads 'operaton.bpm.client.*'.
+  # Operaton's recipe turns Camunda's starter into Operaton's, at the version of Operaton's 1.x
+  # line, and it writes that version as the first element of the dependency. So both are
+  # written here. Camunda's starter takes the version of Camunda 7.24, the engine of the Camunda
+  # 7 adapter, which gets no more releases. Operaton's takes the version of the parent. The text
+  # is the same as on main, so a sync and main change these lines alike.
+  - org.openrewrite.text.FindAndReplace:
+      find: '(?:<version>[^<]*</version>\s*)?(<!-- reads camunda\.bpm\.client\.\*, which the adapter then leaves alone\. See\s+OperatonExternalTaskClientVersionOneKeysTest -->)\s*<groupId>org\.operaton\.bpm\.springboot</groupId>\s*<artifactId>operaton-bpm-spring-boot-starter-external-task-client</artifactId>\s*(?:<version>[^<]*</version>\s*)?<scope>test</scope>\s*</dependency>'
+      replace: |-
+        $1
+              <groupId>org.camunda.bpm.springboot</groupId>
+              <artifactId>camunda-bpm-spring-boot-starter-external-task-client</artifactId>
+              <version>7.24.0</version>
+              <scope>test</scope>
+            </dependency>
+            <dependency>
+              <!-- reads operaton.bpm.client.*, which the adapter then leaves alone as well. See
+                   OperatonEngineExternalTaskClientKeysTest. The version comes from the parent, the
+                   same as the one of the engine -->
+              <groupId>org.operaton.bpm.springboot</groupId>
+              <artifactId>operaton-bpm-spring-boot-starter-external-task-client</artifactId>
+              <scope>test</scope>
+            </dependency>
+      caseSensitive: true
+      regex: true
+      filePattern: 'spring-boot/pom.xml'
+  # The test of the keys of version 1 runs Camunda's starter, so it names Camunda's classes.
+  - org.openrewrite.text.FindAndReplace:
+      find: 'org.operaton.bpm.client.'
+      replace: 'org.camunda.bpm.client.'
+      caseSensitive: true
+      filePattern: '**/*ExternalTaskClientVersionOneKeysTest.java'
+  - org.openrewrite.text.FindAndReplace:
+      find: '(keys below end the start\.)(\n \*/)'
+      replace: "$1\n * <p>\n * The test uses Camunda's starter. Operaton's starter reads <code>operaton.bpm.client.*</code>,\n * and <code>OperatonEngineExternalTaskClientKeysTest</code> shows that those keys stay as well.$2"
+      caseSensitive: true
+      regex: true
+      filePattern: '**/*ExternalTaskClientVersionOneKeysTest.java'
   # Only in the web applications module, whose starter does bring Operaton's starter along. The
   # Spring Boot module says why it does not use Camunda's starter: it is built for Spring Boot 3.5.
   # Operaton's starter is built for Spring Boot 4, so that sentence must keep naming Camunda's.
