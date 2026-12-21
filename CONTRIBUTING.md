@@ -225,6 +225,11 @@ Read Operaton's release notes as well when its version changes. Operaton marks t
 as deprecated for removal. Once it removes it, models written for Camunda 7 stop working on Operaton,
 and this adapter has to say so.
 
+When the version of Operaton or of Quarkus changes, compare the Scala version Operaton is built
+with (`version.scala` in the POM `org.operaton.bpm:operaton-root`) with the `scala-library` of the
+Quarkus BOM. The README says under "Known issues" why the adapter does not pin it. Update the
+numbers there.
+
 ### Changing the recipe
 
 The recipe `rewrite/vanillabp-operaton.yml` lives on `main`, and the script copies it into

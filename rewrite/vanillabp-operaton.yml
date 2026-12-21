@@ -11,6 +11,17 @@
 # Every text rule is case sensitive. A rule which is not would turn 'camunda7' into
 # 'Operaton' as well.
 #
+# Two traits of OpenRewrite shape how a rule is written:
+#
+# - The plugin fills in every '${...}' of this file with the properties of the Maven project
+#   before it reads the rules. That is how the plugin is meant to work. A rule which writes such
+#   a placeholder spells the dollar sign as '\u0024', see the managed versions below.
+# - FindAndReplace without 'regex: true' writes a '$' of 'replace' as '\$'. It escapes the sign
+#   for a regular expression, but a case-sensitive rule then replaces plain text, which keeps
+#   the backslash. A rule whose replacement holds a '$' therefore sets 'regex: true' and writes
+#   the sign as '\$' itself. OpenRewrite fixed this after rewrite 8.90.4, the version of the
+#   newest plugin on Maven Central, see https://github.com/openrewrite/rewrite/issues/10290.
+#
 # The recipes run in the order they are listed. The type renames come first, because they
 # name the classes by their old package. The text rules come last, because they also see
 # what the Java recipes left behind.
@@ -988,10 +999,10 @@ recipeList:
   # 'import io.vanillabp.camunda7.sync.Camunda7ExpressionIdentifiers.Placement;' in a test of
   # 'io.vanillabp.camunda7.sync', when it cannot resolve the type. The recipe run does not
   # compile the main code, so this happens in the tests. Then the type is not known there, and
-  # ChangeType does not see it either, not even when it is named with '$'. So one rule per such
-  # import puts it back where it is missing. The text rules below rename it like the rest of
-  # the file. Do not edit the lines between the two markers by hand:
-  # bin/write-type-renames.sh writes them from the sources.
+  # ChangeType does not see it either, not even when it is named with '$'. This is a problem of
+  # OpenRewrite, not reported yet. So one rule per such import puts it back where it is missing.
+  # The text rules below rename it like the rest of the file. Do not edit the lines between the
+  # two markers by hand: bin/write-type-renames.sh writes them from the sources.
   # BEGIN nested type imports, written by bin/write-type-renames.sh
   - org.openrewrite.text.FindAndReplace:
       find: '(?s)\A(?!.*\nimport [\w.]+\.Placement;)(.*?\n)(import )'
@@ -1106,6 +1117,13 @@ recipeList:
   # of the Camunda 7 adapter, in 'camunda-community-hub/vanillabp-camunda7-adapter', stays as
   # it is: a decision of the Camunda 7 adapter may name it, and there is no Operaton adapter of
   # version 1.
+  # The article goes along where the adapter type stands as code, so 'a <code>camunda7</code>
+  # id' becomes 'an <code>operaton</code> id'.
+  - org.openrewrite.text.FindAndReplace:
+      find: '\b([aA]) (<code>|\{@code )camunda7\b'
+      replace: '$1n $2camunda7'
+      caseSensitive: true
+      regex: true
   - org.openrewrite.text.FindAndReplace:
       find: '(?<!camunda-community-hub/vanillabp-)camunda7'
       replace: operaton
