@@ -310,6 +310,30 @@ public class OperatonNamespacesOfAModelTest {
   }
 
   @Test
+  @DisplayName("A call activity which mixes both namespaces keeps its Camunda mappings")
+  public void aCallActivityMixingBothNamespacesKeepsItsCamundaMappings() {
+
+    // the Operaton Modeler added an element of its own namespace in front of the mappings
+    // written for Camunda 7. An operaton:in would hide every camunda:in, so the business key
+    // has to go into the Camunda namespace, although the first sibling is an Operaton one
+    final var mixed = callerMapping("camunda", CAMUNDA
+        + " "
+        + OPERATON)
+        .replace(
+            "<camunda:in source=",
+            "<operaton:properties><operaton:property name=\"drawnWith\" value=\"operaton\" /></operaton:properties>"
+                + "<camunda:in source=");
+    final var written = runCaller("mixed-call", mixed);
+
+    assertTrue(
+        written.contains("<camunda:in businessKey=\"#{execution.processBusinessKey}\""),
+        () -> "the business key goes into the namespace of the modeller's mappings: "
+            + written);
+    assertTrue(!written.contains("operaton:in"), () -> written);
+
+  }
+
+  @Test
   @DisplayName("A call activity without mappings gets Operaton's namespace")
   public void aCallActivityWithoutMappingsGetsOperatonsNamespace() {
 
