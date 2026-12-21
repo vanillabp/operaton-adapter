@@ -30,7 +30,7 @@ public class OperatonWebappsEnvironmentPostProcessorTest {
 
     assertEquals(
         "false",
-        environment.getProperty(OperatonWebappsEnvironmentPostProcessor.OPERATON_BPM_ENABLED));
+        environment.getProperty(OperatonWebappsEnvironmentPostProcessor.ENGINE_ENABLED_KEY));
     // the adapter's check for keys of version 1 skips a source named like this. Named in
     // another way, the default would end the start where the adapter of a fork of Camunda 7
     // runs next to this module
@@ -46,7 +46,7 @@ public class OperatonWebappsEnvironmentPostProcessorTest {
   public void applicationMayDisableItItself() {
 
     final var environment = new MockEnvironment()
-        .withProperty(OperatonWebappsEnvironmentPostProcessor.OPERATON_BPM_ENABLED, "false");
+        .withProperty(OperatonWebappsEnvironmentPostProcessor.ENGINE_ENABLED_KEY, "false");
 
     postProcessor.postProcessEnvironment(environment, null);
 
@@ -64,7 +64,7 @@ public class OperatonWebappsEnvironmentPostProcessorTest {
   public void switchingItOnFails() {
 
     final var environment = new MockEnvironment()
-        .withProperty(OperatonWebappsEnvironmentPostProcessor.OPERATON_BPM_ENABLED, "true");
+        .withProperty(OperatonWebappsEnvironmentPostProcessor.ENGINE_ENABLED_KEY, "true");
 
     final var exception = assertThrows(
         IllegalStateException.class,
