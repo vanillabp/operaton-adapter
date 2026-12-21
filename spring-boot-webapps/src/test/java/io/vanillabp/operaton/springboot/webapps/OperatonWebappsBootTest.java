@@ -78,7 +78,7 @@ public class OperatonWebappsBootTest {
     // with "not assignable to factory type". So this test catches a half-done migration
     assertEquals(
         "false",
-        context.getEnvironment().getProperty(OperatonWebappsEnvironmentPostProcessor.CAMUNDA_BPM_ENABLED),
+        context.getEnvironment().getProperty(OperatonWebappsEnvironmentPostProcessor.ENGINE_ENABLED_KEY),
         "without it Camunda's starter builds a second engine on the same datasource");
 
   }

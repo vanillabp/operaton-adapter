@@ -121,9 +121,13 @@ public final class OperatonCallActivities {
           if (passesBusinessKeyAlready(callActivity)) {
             return;
           }
-          final var camundaIn = model.newInstance(OperatonIn.class);
-          camundaIn.setOperatonBusinessKey(PARENT_BUSINESS_KEY_EXPRESSION);
-          extensionElementsOf(model, callActivity).addChildElement(camundaIn);
+          // in the namespace of the modeller's own mappings, or an engine with two
+          // namespaces would read only this one
+          final var businessKeyIn = OperatonExtensionElements
+              .newChildOf(model, extensionElementsOf(model, callActivity), OperatonIn.class);
+          OperatonExtensionElements.setAttribute(
+              businessKeyIn, org.operaton.bpm.model.bpmn.impl.BpmnModelConstants.OPERATON_ATTRIBUTE_BUSINESS_KEY,
+              PARENT_BUSINESS_KEY_EXPRESSION);
           log.debug(
               "Operaton: call activity '{}' of BPMN process '{}' (workflow module '{}') passes the "
                   + "business key to '{}' - both work on the same workflow aggregate",
@@ -374,10 +378,14 @@ public final class OperatonCallActivities {
     if (continuesTheCallersWorkflowAggregate(callActivity)) {
       return;
     }
-    final var property = model.newInstance(OperatonProperty.class);
-    property.setOperatonName(SAME_WORKFLOW_AGGREGATE_PROPERTY);
-    property.setOperatonValue(Boolean.TRUE.toString());
-    propertiesContainerOf(model, callActivity).getOperatonProperties().add(property);
+    final var property = OperatonExtensionElements
+        .newChildOf(model, propertiesContainerOf(model, callActivity), OperatonProperty.class);
+    OperatonExtensionElements.setAttribute(
+        property, org.operaton.bpm.model.bpmn.impl.BpmnModelConstants.OPERATON_ATTRIBUTE_NAME,
+        SAME_WORKFLOW_AGGREGATE_PROPERTY);
+    OperatonExtensionElements.setAttribute(
+        property, org.operaton.bpm.model.bpmn.impl.BpmnModelConstants.OPERATON_ATTRIBUTE_VALUE,
+        Boolean.TRUE.toString());
 
   }
 
@@ -409,9 +417,7 @@ public final class OperatonCallActivities {
     if (!existing.isEmpty()) {
       return existing.getFirst();
     }
-    final var properties = model.newInstance(OperatonProperties.class);
-    extensionElements.addChildElement(properties);
-    return properties;
+    return OperatonExtensionElements.newChildOf(model, extensionElements, OperatonProperties.class);
 
   }
 

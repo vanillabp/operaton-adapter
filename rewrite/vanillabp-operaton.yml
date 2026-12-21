@@ -193,6 +193,9 @@ recipeList:
       oldFullyQualifiedTypeName: io.vanillabp.camunda7.wiring.Camunda7DeploymentSource
       newFullyQualifiedTypeName: io.vanillabp.camunda7.wiring.OperatonDeploymentSource
   - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: io.vanillabp.camunda7.wiring.Camunda7ExtensionElements
+      newFullyQualifiedTypeName: io.vanillabp.camunda7.wiring.OperatonExtensionElements
+  - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: io.vanillabp.camunda7.wiring.Camunda7ListenerNotification
       newFullyQualifiedTypeName: io.vanillabp.camunda7.wiring.OperatonListenerNotification
   - org.openrewrite.java.ChangeType:
@@ -382,6 +385,9 @@ recipeList:
       oldFullyQualifiedTypeName: io.vanillabp.camunda7.engine.Camunda7MessageNamedByExpressionTest
       newFullyQualifiedTypeName: io.vanillabp.camunda7.engine.OperatonMessageNamedByExpressionTest
   - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: io.vanillabp.camunda7.engine.Camunda7NextDueJobQueryTest
+      newFullyQualifiedTypeName: io.vanillabp.camunda7.engine.OperatonNextDueJobQueryTest
+  - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: io.vanillabp.camunda7.engine.Camunda7TablePrefixEngineBehaviourTest
       newFullyQualifiedTypeName: io.vanillabp.camunda7.engine.OperatonTablePrefixEngineBehaviourTest
   - org.openrewrite.java.ChangeType:
@@ -480,6 +486,9 @@ recipeList:
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: io.vanillabp.camunda7.it.Camunda7CallByExpressionIT
       newFullyQualifiedTypeName: io.vanillabp.camunda7.it.OperatonCallByExpressionIT
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: io.vanillabp.camunda7.it.Camunda7CalledProcessWithItsOwnAggregateIT
+      newFullyQualifiedTypeName: io.vanillabp.camunda7.it.OperatonCalledProcessWithItsOwnAggregateIT
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: io.vanillabp.camunda7.it.Camunda7DeclaredIdRuntimeIT
       newFullyQualifiedTypeName: io.vanillabp.camunda7.it.OperatonDeclaredIdRuntimeIT
@@ -975,6 +984,70 @@ recipeList:
   - org.openrewrite.RenameFile:
       fileMatcher: '**/META-INF/vanillabp/adapter-camunda7.properties'
       fileName: adapter-operaton.properties
+  # ChangePackage drops the import of a nested type from the file's own package, such as
+  # 'import io.vanillabp.camunda7.sync.Camunda7ExpressionIdentifiers.Placement;' in a test of
+  # 'io.vanillabp.camunda7.sync', when it cannot resolve the type. The recipe run does not
+  # compile the main code, so this happens in the tests. Then the type is not known there, and
+  # ChangeType does not see it either, not even when it is named with '$'. So one rule per such
+  # import puts it back where it is missing. The text rules below rename it like the rest of
+  # the file. Do not edit the lines between the two markers by hand:
+  # bin/write-type-renames.sh writes them from the sources.
+  # BEGIN nested type imports, written by bin/write-type-renames.sh
+  - org.openrewrite.text.FindAndReplace:
+      find: '(?s)\A(?!.*\nimport [\w.]+\.Placement;)(.*?\n)(import )'
+      replace: "$1import io.vanillabp.camunda7.sync.Camunda7ExpressionIdentifiers.Placement;\n$2"
+      caseSensitive: true
+      regex: true
+      filePattern: 'core/src/test/java/io/vanillabp/*/sync/*ExpressionIdentifiersTest.java'
+  - org.openrewrite.text.FindAndReplace:
+      find: '(?s)\A(?!.*\nimport [\w.]+\.AdminUser;)(.*?\n)(import )'
+      replace: "$1import io.vanillabp.camunda7.springboot.webapps.Camunda7WebappsProperties.AdminUser;\n$2"
+      caseSensitive: true
+      regex: true
+      filePattern: 'spring-boot-webapps/src/main/java/io/vanillabp/*/springboot/webapps/*WebappsRegistration.java'
+  - org.openrewrite.text.FindAndReplace:
+      find: '(?s)\A(?!.*\nimport [\w.]+\.AdapterSection;)(.*?\n)(import )'
+      replace: "$1import io.vanillabp.camunda7.springboot.webapps.Camunda7WebappsProperties.AdapterSection;\n$2"
+      caseSensitive: true
+      regex: true
+      filePattern: 'spring-boot-webapps/src/test/java/io/vanillabp/*/springboot/webapps/*WebappsRegistrationTest.java'
+  - org.openrewrite.text.FindAndReplace:
+      find: '(?s)\A(?!.*\nimport [\w.]+\.AdminUser;)(.*?\n)(import )'
+      replace: "$1import io.vanillabp.camunda7.springboot.webapps.Camunda7WebappsProperties.AdminUser;\n$2"
+      caseSensitive: true
+      regex: true
+      filePattern: 'spring-boot-webapps/src/test/java/io/vanillabp/*/springboot/webapps/*WebappsRegistrationTest.java'
+  - org.openrewrite.text.FindAndReplace:
+      find: '(?s)\A(?!.*\nimport [\w.]+\.Webapps;)(.*?\n)(import )'
+      replace: "$1import io.vanillabp.camunda7.springboot.webapps.Camunda7WebappsProperties.Webapps;\n$2"
+      caseSensitive: true
+      regex: true
+      filePattern: 'spring-boot-webapps/src/test/java/io/vanillabp/*/springboot/webapps/*WebappsRegistrationTest.java'
+  - org.openrewrite.text.FindAndReplace:
+      find: '(?s)\A(?!.*\nimport [\w.]+\.AdminUser;)(.*?\n)(import )'
+      replace: "$1import io.vanillabp.camunda7.springboot.webapps.Camunda7WebappsProperties.AdminUser;\n$2"
+      caseSensitive: true
+      regex: true
+      filePattern: 'spring-boot-webapps/src/test/java/io/vanillabp/*/springboot/webapps/EmptyWebappsSectionTest.java'
+  - org.openrewrite.text.FindAndReplace:
+      find: '(?s)\A(?!.*\nimport [\w.]+\.Webapps;)(.*?\n)(import )'
+      replace: "$1import io.vanillabp.camunda7.springboot.webapps.Camunda7WebappsProperties.Webapps;\n$2"
+      caseSensitive: true
+      regex: true
+      filePattern: 'spring-boot-webapps/src/test/java/io/vanillabp/*/springboot/webapps/EmptyWebappsSectionTest.java'
+  - org.openrewrite.text.FindAndReplace:
+      find: '(?s)\A(?!.*\nimport [\w.]+\.(?:Camunda7|Operaton)ModuleScopedProperties;)(.*?\n)(import )'
+      replace: "$1import io.vanillabp.camunda7.springboot.VanillaBpCamunda7Properties.Camunda7ModuleScopedProperties;\n$2"
+      caseSensitive: true
+      regex: true
+      filePattern: 'spring-boot/src/test/java/io/vanillabp/*/springboot/EveryVanillaBpTypeOfTheConfigurationIsASectionTest.java'
+  - org.openrewrite.text.FindAndReplace:
+      find: '(?s)\A(?!.*\nimport [\w.]+\.(?:Camunda7|Operaton)ScopedProperties;)(.*?\n)(import )'
+      replace: "$1import io.vanillabp.camunda7.springboot.VanillaBpCamunda7Properties.Camunda7ScopedProperties;\n$2"
+      caseSensitive: true
+      regex: true
+      filePattern: 'spring-boot/src/test/java/io/vanillabp/*/springboot/EveryVanillaBpTypeOfTheConfigurationIsASectionTest.java'
+  # END nested type imports
   - io.vanillabp.operaton.Camunda7NamesInText
   - io.vanillabp.operaton.DecisionsOfTheCamunda7Adapter
 ---
