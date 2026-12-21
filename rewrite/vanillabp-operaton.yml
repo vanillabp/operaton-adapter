@@ -1123,9 +1123,11 @@ recipeList:
       regex: true
   # What is said about the forks of Camunda 7 stays about Camunda 7. That holds also where a
   # comment breaks the line after 'fork of', with '*', '//' or '#' at the start of the next line:
-  # Operaton is such a fork, and 'a fork of Operaton' would say something else.
+  # Operaton is such a fork, and 'a fork of Operaton' would say something else. The same holds
+  # for 'the starter name of Camunda 7': a test writes Camunda's name 'camunda' out, so that a
+  # fork with a starter of another name runs the same cases.
   - org.openrewrite.text.FindAndReplace:
-      find: '(?<!forks? of(?:\s{1,40}(?:\*|//|#))?\s{1,40})Camunda 7(?!\.\d|\d| forks?\b| family\b|\s+(?:\*|//|#)?\s*adapter''s\s+(?:\*|//|#)?\s*(?:\{@code )?DECISIONS)'
+      find: '(?<!forks? of(?:\s{1,40}(?:\*|//|#))?\s{1,40})(?<!starter name of )Camunda 7(?!\.\d|\d| forks?\b| family\b|\s+(?:\*|//|#)?\s*adapter''s\s+(?:\*|//|#)?\s*(?:\{@code )?DECISIONS)'
       replace: Operaton
       caseSensitive: true
       regex: true
