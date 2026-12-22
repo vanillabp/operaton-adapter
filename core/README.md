@@ -5,12 +5,23 @@ which works on every platform. Users find their documentation in
 [this adapter's wiki](https://github.com/vanillabp/operaton-adapter/wiki).
 The `README.md` at the repository root describes the repository for contributors.
 
+1. [What lives here](#what-lives-here)<br>
+   The classes of the core, and what each of them does.
+2. [Adapter type vs. id](#adapter-type-vs-id)<br>
+   Why the services exist once per adapter id and not once per type.
+3. [Operaton traits reflected here](#camunda-7-traits-reflected-here)<br>
+   How the embedded engine shapes transactions, tenants and business keys.
+4. [What is implemented](#what-is-implemented)<br>
+   The parts of the SPI the core serves, and the one it refuses on purpose.
+5. [Platform version guard](#platform-version-guard)<br>
+   How the adapter checks that it runs with the platform it was built against.
+
 ## What lives here
 
 Plain Java, with **no Spring or Quarkus imports**. This module implements the VanillaBP
 adapter SPI (`io.vanillabp:vanillabp-adapter-spi`), the interface an adapter offers to VanillaBP.
 It does so on top of the Operaton engine (`org.operaton.bpm:operaton-engine`, which also brings
-`org.camunda.bpm.model:camunda-bpmn-model`). Everything specific to the BPMS (the process engine)
+`org.operaton.bpm.model:operaton-bpmn-model`). Everything specific to the BPMS (the process engine)
 belongs here. The `spring-boot` module only creates these objects and registers them.
 
 |                                 Type                                 |                                                                            Role                                                                             |

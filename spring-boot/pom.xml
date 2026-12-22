@@ -67,7 +67,7 @@
     </dependency>
     <!-- Spring 6 flavour of the embedded engine's Spring integration
          (SpringProcessEngineConfiguration). The spring-* dependencies it declares are
-         'provided', so the Spring Boot 4.1 (Spring Framework 7) baseline is used at
+         'provided', so the Spring Boot 4.2 (Spring Framework 7) baseline is used at
          runtime. The camunda-bpm-spring-boot-starter is deliberately NOT used - it
          targets Spring Boot 3.5.x. -->
     <dependency>
@@ -166,9 +166,17 @@
     <dependency>
       <!-- reads camunda.bpm.client.*, which the adapter then leaves alone. See
            OperatonExternalTaskClientVersionOneKeysTest -->
+      <groupId>org.camunda.bpm.springboot</groupId>
+      <artifactId>camunda-bpm-spring-boot-starter-external-task-client</artifactId>
+      <version>7.24.0</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <!-- reads operaton.bpm.client.*, which the adapter then leaves alone as well. See
+           OperatonEngineExternalTaskClientKeysTest. The version comes from the parent, the
+           same as the one of the engine -->
       <groupId>org.operaton.bpm.springboot</groupId>
       <artifactId>operaton-bpm-spring-boot-starter-external-task-client</artifactId>
-      <version>1.0.3</version>
       <scope>test</scope>
     </dependency>
   </dependencies>
