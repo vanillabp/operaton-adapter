@@ -405,6 +405,15 @@ names into the database.
   Camunda 7 no longer works on Operaton. Each sync reads Operaton's release notes for it.
 - **One FEEL engine per application.** Camunda 7.24 and Operaton 2.2 cannot both use the Scala FEEL
   engine in one application, see [Side by side](#side-by-side).
+- **On Quarkus, Scala is older than Operaton asks for.** Operaton 2.2 and its FEEL engine 1.22.1
+  are built with Scala 2.13.18. The Quarkus BOM manages `scala-library` 2.13.16, and an application
+  which imports that BOM gets 2.13.16. The adapter does not pin a version of its own. A pin in the
+  adapter's build would not reach your application, and the adapter's tests would then run with a
+  version which applications do not have. The Quarkus tests evaluate a decision with the FEEL engine
+  on 2.13.16, and they pass. Scala 2.13 promises only that a newer version runs code built for an
+  older one, not the other way round. So if a decision fails with a `NoSuchMethodError` in a class
+  under `scala.`, set `scala-library` in your application to the version Operaton names. The
+  versions are compared again whenever Quarkus or Operaton moves.
 - **Web applications of both engines in one application** have not been tested. Both register REST
   resources and filters, at different paths.
 - **The messages name `camunda:` attributes.** The texts come from the Camunda 7 adapter. For a model
