@@ -44,7 +44,7 @@ public class OperatonVersionOneKeysTest {
       final boolean webappsModuleIsPresent,
       final String... propertyNames) {
 
-    // the starter name of Operaton is written out, so that a fork which renamed its keys runs
+    // the starter name of Camunda 7 is written out, so that a fork which renamed its keys runs
     // these cases unchanged. The cases of such a fork are below, with 'operaton'
     return messageFor("camunda", adapterIds, webappsModuleIsPresent, false, propertyNames);
 

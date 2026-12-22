@@ -67,7 +67,7 @@ public record OperatonInstanceIdentity(
 
   /**
    * The same comparison for the core, which compares ids across adapter types. Every
-   * fork of Camunda 7 uses the same tables (<code>ACT_*</code>). So a <code>operaton</code>
+   * fork of Camunda 7 uses the same tables (<code>ACT_*</code>). So an <code>operaton</code>
    * id and an id of a fork adapter on one datasource and one prefix are the same engine state, and
    * each job executor would run the jobs of the other one. The key therefore names no
    * adapter type, and an adapter generated from this one builds the same key. See decision

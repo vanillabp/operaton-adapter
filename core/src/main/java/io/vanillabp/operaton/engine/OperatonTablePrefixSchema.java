@@ -43,7 +43,7 @@ import lombok.extern.slf4j.Slf4j;
 public final class OperatonTablePrefixSchema {
 
   /**
-   * Where the engine's jar keeps its resources, e.g. <code>org/camunda/bpm/engine</code>. It is
+   * Where the engine's jar keeps its resources, e.g. <code>org/operaton/bpm/engine</code>. It is
    * taken from the engine's own package and not written as text, so a message names the right
    * folder in a fork of Camunda 7 as well.
    */
