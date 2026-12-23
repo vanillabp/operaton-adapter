@@ -141,8 +141,11 @@ mvn --batch-mode --no-transfer-progress "${NO_BUILD[@]}" \
 # The recipe adds the Jackson pin to the core POM only where it finds the end of the
 # dependencyManagement. Without the pin in 'generated', the next merge would quietly remove it
 # from main.
-if ! grep -q '<artifactId>jackson-bom</artifactId>' "$tree/core/pom.xml"; then
-  echo "The recipe did not add the Jackson pin to $tree/core/pom.xml. Its rule JacksonOfTheFeelEngine no longer finds its place." >&2
+# Exactly one entry: the marker counts what the rule wrote (none = it missed its place, two = it
+# hit twice), and the second count catches a Jackson BOM which the Camunda 7 adapter brings itself.
+if [ "$(grep -c 'Only the Operaton adapter has this entry' "$tree/core/pom.xml")" != 1 ] \
+    || [ "$(grep -c '<artifactId>jackson-bom</artifactId>' "$tree/core/pom.xml")" != 1 ]; then
+  echo "$tree/core/pom.xml does not hold exactly one Jackson pin of the rule JacksonOfTheFeelEngine. Check the rule's place, and whether the Camunda 7 adapter now brings a Jackson BOM itself." >&2
   exit 1
 fi
 
