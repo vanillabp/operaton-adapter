@@ -14,7 +14,7 @@ import io.vanillabp.operaton.quarkus.sample.TestAggregatePersistence;
 import io.vanillabp.operaton.quarkus.sample.TestWorkflowService;
 
 /**
- * Startup validation on Quarkus. A {@code operaton} adapter id which names an UNDECLARED
+ * Startup validation on Quarkus. An {@code operaton} adapter id which names an UNDECLARED
  * datasource (<code>vanillabp.adapters.&lt;id&gt;.data-source-name</code>) must fail the
  * boot. The guiding message names the <code>quarkus.datasource.&lt;name&gt;.*</code>
  * remedy and the declared datasource names.

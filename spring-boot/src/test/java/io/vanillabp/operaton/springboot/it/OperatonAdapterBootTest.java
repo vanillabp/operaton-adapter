@@ -295,7 +295,7 @@ public class OperatonAdapterBootTest {
   }
 
   /**
-   * A fork of Camunda 7 uses the same tables. A <code>operaton</code> id and an id of a fork
+   * A fork of Camunda 7 uses the same tables. An <code>operaton</code> id and an id of a fork
    * adapter on the same datasource without prefixes would be two engines on one set of
    * tables, and each job executor would run the jobs of the other one. The check of one
    * adapter type cannot see that, so the platform compares the tables across types.
