@@ -138,6 +138,14 @@ mvn --batch-mode --no-transfer-progress "${NO_BUILD[@]}" \
   -Drewrite.activeRecipes=io.vanillabp.operaton.FromCamunda7 \
   -Drewrite.exportDatatables=false
 
+# The recipe adds the Jackson pin to the core POM only where it finds the end of the
+# dependencyManagement. Without the pin in 'generated', the next merge would quietly remove it
+# from main.
+if ! grep -q '<artifactId>jackson-bom</artifactId>' "$tree/core/pom.xml"; then
+  echo "The recipe did not add the Jackson pin to $tree/core/pom.xml. Its rule JacksonOfTheFeelEngine no longer finds its place." >&2
+  exit 1
+fi
+
 # The Operaton version is the one of main. Renovate raises it there.
 # Taking it from main means a sync never sets it back, and nobody raises it in a second place.
 operaton_version=$(sed -n 's|.*<operaton\.version>\([^<]*\)</operaton\.version>.*|\1|p' "$repository/pom.xml" | head -n 1)

@@ -1061,6 +1061,44 @@ recipeList:
   # END nested type imports
   - io.vanillabp.operaton.Camunda7NamesInText
   - io.vanillabp.operaton.DecisionsOfTheCamunda7Adapter
+  - io.vanillabp.operaton.JacksonOfTheFeelEngine
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: io.vanillabp.operaton.JacksonOfTheFeelEngine
+displayName: The core pins the Jackson which the FEEL engine brings
+description: >-
+  Operaton's FEEL engine brings a Jackson with known security bugs. The FEEL engine of
+  Camunda 7 carries its own shaded copy, so the Camunda 7 adapter has no pin. This adds the
+  pin to the core POM. The rule runs last, so no text rule above changes its comment, and it
+  writes exactly what main has. So a sync and main never conflict at this place.
+recipeList:
+  # The entry goes last into the dependencyManagement of core/pom.xml, the only one in that
+  # file. bin/sync-from-camunda7.sh stops if the entry is missing afterwards. Otherwise the
+  # next merge of generated would quietly remove it from main.
+  - org.openrewrite.text.FindAndReplace:
+      find: '    </dependencies>\n  </dependencyManagement>'
+      replace: |2-
+              <dependency>
+                <!-- Only the Operaton adapter has this entry. The recipe rewrite/vanillabp-operaton.yml
+                     writes it, so a sync never conflicts with it. Operaton's DMN engine brings the FEEL
+                     engine org.camunda.feel:feel-engine 1.22.1. That one brings Jackson 2.22.1 through
+                     jackson-module-scala, and Jackson 2.22.1 has known security bugs. Camunda 7 uses a
+                     FEEL engine with its own shaded copy of Jackson, so the Camunda 7 adapter has no such
+                     entry. The BOM sets all Jackson jars to one version. jackson-module-scala refuses a
+                     jackson-databind of another minor, so pinning only core and databind is not enough.
+                     The version follows the rule above: Spring Boot manages 2.21.9, Quarkus 2.21.8.
+                     Remove this entry when Operaton's FEEL engine brings a fixed Jackson itself. -->
+                <groupId>com.fasterxml.jackson</groupId>
+                <artifactId>jackson-bom</artifactId>
+                <version>2.21.8</version>
+                <type>pom</type>
+                <scope>import</scope>
+              </dependency>
+            </dependencies>
+          </dependencyManagement>
+      caseSensitive: true
+      regex: true
+      filePattern: 'core/pom.xml'
 ---
 type: specs.openrewrite.org/v1beta/recipe
 name: io.vanillabp.operaton.OperatonVersion
