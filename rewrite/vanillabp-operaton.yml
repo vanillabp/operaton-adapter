@@ -477,6 +477,9 @@ recipeList:
       oldFullyQualifiedTypeName: io.vanillabp.camunda7.wiring.Camunda7SuspendedProcessVersionsTest
       newFullyQualifiedTypeName: io.vanillabp.camunda7.wiring.OperatonSuspendedProcessVersionsTest
   - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: io.vanillabp.camunda7.wiring.Camunda7TransactionBoundariesTest
+      newFullyQualifiedTypeName: io.vanillabp.camunda7.wiring.OperatonTransactionBoundariesTest
+  - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: io.vanillabp.camunda7.wiring.Camunda7UnservedProcessStartTest
       newFullyQualifiedTypeName: io.vanillabp.camunda7.wiring.OperatonUnservedProcessStartTest
   - org.openrewrite.java.ChangeType:
@@ -527,6 +530,9 @@ recipeList:
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: io.vanillabp.camunda7.it.Camunda7LossyFormatCheckIT
       newFullyQualifiedTypeName: io.vanillabp.camunda7.it.OperatonLossyFormatCheckIT
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: io.vanillabp.camunda7.it.Camunda7MessageEventIT
+      newFullyQualifiedTypeName: io.vanillabp.camunda7.it.OperatonMessageEventIT
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: io.vanillabp.camunda7.it.Camunda7MessageTimeToLiveIT
       newFullyQualifiedTypeName: io.vanillabp.camunda7.it.OperatonMessageTimeToLiveIT
