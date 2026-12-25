@@ -43,10 +43,11 @@ import io.vanillabp.operaton.wiring.OperatonTaskRegistry;
  * DECISIONS.md.
  * <p>
  * Reading: the deployment reads a task's expression, delegate expression, topic and decision
- * reference, a user task's form key and a loop's element variable. Each of them is found in
- * either namespace. Writing: the call activity which passes the business key on gets its
- * <code>in</code> element in the namespace of the modeller's own mappings, and the engine
- * still hands the called process the mapped variables.
+ * reference, the same attributes of an event which throws a message, a user task's form key and
+ * a loop's element variable. Each of them is found in either namespace. Writing: the call
+ * activity which passes the business key on gets its <code>in</code> element in the namespace
+ * of the modeller's own mappings, and the engine still hands the called process the mapped
+ * variables.
  */
 @ExtendWith(SuppressOutputExtension.class)
 public class OperatonNamespacesOfAModelTest {
@@ -72,6 +73,12 @@ public class OperatonNamespacesOfAModelTest {
             <bpmn:serviceTask id="ByExpression" %1$s:expression="${checkCredit}" />
             <bpmn:serviceTask id="ByDelegate" %1$s:delegateExpression="${sendLetter}" />
             <bpmn:businessRuleTask id="ByDecision" %1$s:decisionRef="rating" />
+            <bpmn:intermediateThrowEvent id="ThrownByExpression">
+              <bpmn:messageEventDefinition %1$s:expression="${askSupplier}" />
+            </bpmn:intermediateThrowEvent>
+            <bpmn:endEvent id="EndByDelegate">
+              <bpmn:messageEventDefinition %1$s:delegateExpression="${informCustomer}" />
+            </bpmn:endEvent>
             <bpmn:userTask id="Approve" %1$s:formKey="approveLoan">
               <bpmn:multiInstanceLoopCharacteristics %1$s:collection="${applicants}" %1$s:elementVariable="applicant" />
             </bpmn:userTask>
@@ -90,6 +97,12 @@ public class OperatonNamespacesOfAModelTest {
           <bpmn:serviceTask id="ByExpression" camunda:expression="${checkCredit}" />
           <bpmn:serviceTask id="ByDelegate" operaton:delegateExpression="${sendLetter}" />
           <bpmn:businessRuleTask id="ByDecision" camunda:decisionRef="rating" />
+          <bpmn:intermediateThrowEvent id="ThrownByExpression">
+            <bpmn:messageEventDefinition operaton:expression="${askSupplier}" />
+          </bpmn:intermediateThrowEvent>
+          <bpmn:endEvent id="EndByDelegate">
+            <bpmn:messageEventDefinition camunda:delegateExpression="${informCustomer}" />
+          </bpmn:endEvent>
           <bpmn:userTask id="Approve" operaton:formKey="approveLoan">
             <bpmn:multiInstanceLoopCharacteristics camunda:collection="${applicants}" camunda:elementVariable="applicant" />
           </bpmn:userTask>
@@ -166,6 +179,14 @@ public class OperatonNamespacesOfAModelTest {
     assertNull(
         specs.get("ByDecision"),
         "a business rule task which calls a decision is the engine's, so it is no task of the application");
+    assertEquals(
+        "askSupplier",
+        specs.get("ThrownByExpression").taskDefinition(),
+        "the expression of a message throw event, which stands at its message event definition");
+    assertEquals(
+        "informCustomer",
+        specs.get("EndByDelegate").taskDefinition(),
+        "the delegate expression of a message end event, which stands at its message event definition");
     assertEquals("approveLoan", specs.get("Approve").taskDefinition(), "the form key of a user task");
     assertEquals(
         List.of(),
