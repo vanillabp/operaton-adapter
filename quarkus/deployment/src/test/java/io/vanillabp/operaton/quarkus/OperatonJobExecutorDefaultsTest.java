@@ -11,6 +11,7 @@ import org.operaton.bpm.engine.impl.jobexecutor.DefaultJobExecutor;
 
 import io.quarkus.test.QuarkusExtensionTest;
 import io.vanillabp.integration.test.utils.SuppressOutputExtension;
+import io.vanillabp.operaton.engine.OperatonApplicationJobExecutor;
 import io.vanillabp.operaton.quarkus.runtime.OperatonQuarkusEngineRegistry;
 import io.vanillabp.operaton.quarkus.sample.TestAggregate;
 import io.vanillabp.operaton.quarkus.sample.TestAggregatePersistence;
@@ -19,8 +20,9 @@ import jakarta.inject.Inject;
 
 /**
  * Without a key below <code>vanillabp.adapters.&lt;id&gt;.job-executor</code>, the job executor on
- * Quarkus is the one the engine builds itself: the engine's {@link DefaultJobExecutor} with 3 core
- * threads, 10 at most and a queue of 3, and the engine's defaults for fetching and order.
+ * Quarkus has the settings of the one the engine builds itself, its {@link DefaultJobExecutor}: 3
+ * core threads, 10 at most and a queue of 3, and the engine's defaults for fetching and order. Only
+ * the class loader of the jobs differs, see {@link OperatonApplicationJobExecutor}.
  */
 @ExtendWith(SuppressOutputExtension.class)
 @SuppressOutputExtension.SuppressBackgroundOutput
@@ -48,7 +50,7 @@ public class OperatonJobExecutorDefaultsTest {
         .getProcessEngine()
         .getProcessEngineConfiguration();
     final var jobExecutor = configuration.getJobExecutor();
-    Assertions.assertEquals(DefaultJobExecutor.class, jobExecutor.getClass());
+    Assertions.assertEquals(OperatonApplicationJobExecutor.class, jobExecutor.getClass());
     final var pool = (DefaultJobExecutor) jobExecutor;
     Assertions.assertEquals(3, pool.getCorePoolSize());
     Assertions.assertEquals(10, pool.getMaxPoolSize());
