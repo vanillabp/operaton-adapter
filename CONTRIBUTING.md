@@ -225,11 +225,17 @@ Read Operaton's release notes as well when its version changes. Operaton marks t
 as deprecated for removal. Once it removes it, models written for Camunda 7 stop working on Operaton,
 and this adapter has to say so.
 
+When the version of Operaton or of Quarkus changes, compare the Scala version Operaton is built
+with (`version.scala` in the POM `org.operaton.bpm:operaton-root`) with the `scala-library` of the
+Quarkus BOM. The README says under "Known issues" why the adapter does not pin it. Update the
+numbers there.
+
 ### Changing the recipe
 
 The recipe `rewrite/vanillabp-operaton.yml` lives on `main`, and the script copies it into
-`generated` as it used it. Its type renames between the two marker lines are written by
-`bin/write-type-renames.sh`, so do not edit them by hand. After a change to the recipe, run a sync of
+`generated` as it used it. Two blocks between marker lines are written by
+`bin/write-type-renames.sh`, so do not edit them by hand: the type renames, and the rules that put
+back the imports of nested types which `ChangePackage` drops in the tests. After a change to the recipe, run a sync of
 the same Camunda 7 commit and check that the diff of `generated` shows only what you meant.
 
 ## What is asked before the code is written

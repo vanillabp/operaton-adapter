@@ -73,10 +73,9 @@ public final class OperatonMultiInstances {
    * <code>null</code>. The deployment refuses such a pairing, see
    * {@code OperatonMultiInstanceItems}.
    * <p>
-   * It is published here because the deployment reads the same attribute. The typed getter
-   * reads Operaton's namespace and the Camunda one, so a model drawn with the Operaton Modeler
-   * and a model written for Camunda 7 both name their variable here (see decision 2 in the
-   * repository's DECISIONS.md).
+   * It is published here because the deployment reads the same attribute. It is read through
+   * the typed getter of the model API. A fork of Camunda 7 renames that getter with the
+   * engine, and in a fork with a namespace of its own the getter reads both namespaces.
    *
    * @param loop The multi-instance characteristics of the element
    * @return The variable name, or <code>null</code>

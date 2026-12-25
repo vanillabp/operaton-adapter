@@ -110,7 +110,6 @@ public class OperatonWorkflowLifecycleTest {
 
   }
 
-  @SuppressWarnings("unchecked")
   private static Map<String, Object> post(
       final String path) {
 
@@ -119,7 +118,8 @@ public class OperatonWorkflowLifecycleTest {
         .then()
         .statusCode(200)
         .extract()
-        .as(Map.class);
+        .jsonPath()
+        .getMap("$");
 
   }
 
@@ -133,13 +133,12 @@ public class OperatonWorkflowLifecycleTest {
 
   }
 
-  @SuppressWarnings("unchecked")
   private static Map<String, Object> object(
       final String path) {
 
-    // read with JsonPath, not with Jackson: Operaton's FEEL engine brings
-    // jackson-module-scala, RestAssured registers every Jackson module it finds, and a JSON
-    // array would then arrive as a Scala list, which is no java.util.List
+    // read with JsonPath, not with Jackson. Jackson turns a JSON array into whatever list
+    // the Jackson modules on the class path say, and a module for Scala makes it a Scala
+    // list, which is no java.util.List
     return api()
         .get(path)
         .then()
@@ -371,7 +370,7 @@ public class OperatonWorkflowLifecycleTest {
   }
 
   @Test
-  @DisplayName("The parse listener forces the asynchronous continuations onto the task types it has to")
+  @DisplayName("The parse listener forces the asynchronous continuations onto the elements which need them")
   public void theParseListenerForcesAsyncContinuations() {
 
     final var taskProcess = strings("introspect/engine/async-flags/TaskProcess");
@@ -379,7 +378,7 @@ public class OperatonWorkflowLifecycleTest {
         + taskProcess);
 
     final var mixed = strings("introspect/engine/async-flags/MixedProcess");
-    for (final var activity : List.of("MX_Send", "MX_Rule", "MX_Script")) {
+    for (final var activity : List.of("MX_Send", "MX_Rule", "MX_Script", "MX_Notify")) {
       assertTrue(mixed.contains(activity
           + "|true|true"), activity
               + " in "
@@ -395,6 +394,10 @@ public class OperatonWorkflowLifecycleTest {
               + " needs asyncAfter, in "
               + mixed);
     }
+    assertTrue(
+        mixed.contains("MX_Decide|false|false"),
+        "the flag of the model is taken away from a gateway, in "
+            + mixed);
 
   }
 
