@@ -96,6 +96,9 @@ recipeList:
       oldFullyQualifiedTypeName: io.vanillabp.camunda7.engine.Camunda7AdditionalSettings
       newFullyQualifiedTypeName: io.vanillabp.camunda7.engine.OperatonAdditionalSettings
   - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: io.vanillabp.camunda7.engine.Camunda7ApplicationJobExecutor
+      newFullyQualifiedTypeName: io.vanillabp.camunda7.engine.OperatonApplicationJobExecutor
+  - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: io.vanillabp.camunda7.engine.Camunda7DmnFeelLegacyBehavior
       newFullyQualifiedTypeName: io.vanillabp.camunda7.engine.OperatonDmnFeelLegacyBehavior
   - org.openrewrite.java.ChangeType:
@@ -365,6 +368,9 @@ recipeList:
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: io.vanillabp.camunda7.engine.Camunda7AdditionalSettingsTest
       newFullyQualifiedTypeName: io.vanillabp.camunda7.engine.OperatonAdditionalSettingsTest
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: io.vanillabp.camunda7.engine.Camunda7ApplicationJobExecutorTest
+      newFullyQualifiedTypeName: io.vanillabp.camunda7.engine.OperatonApplicationJobExecutorTest
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: io.vanillabp.camunda7.engine.Camunda7DmnFeelLegacyBehaviorTest
       newFullyQualifiedTypeName: io.vanillabp.camunda7.engine.OperatonDmnFeelLegacyBehaviorTest
@@ -662,6 +668,12 @@ recipeList:
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: io.vanillabp.camunda7.quarkus.Camunda7CallActivityTest
       newFullyQualifiedTypeName: io.vanillabp.camunda7.quarkus.OperatonCallActivityTest
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: io.vanillabp.camunda7.quarkus.Camunda7ConfigurationReadInAJobOfASleepingEngineTest
+      newFullyQualifiedTypeName: io.vanillabp.camunda7.quarkus.OperatonConfigurationReadInAJobOfASleepingEngineTest
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: io.vanillabp.camunda7.quarkus.Camunda7ConfigurationReadInAJobTest
+      newFullyQualifiedTypeName: io.vanillabp.camunda7.quarkus.OperatonConfigurationReadInAJobTest
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: io.vanillabp.camunda7.quarkus.Camunda7DefaultDataSourceByItsNameTest
       newFullyQualifiedTypeName: io.vanillabp.camunda7.quarkus.OperatonDefaultDataSourceByItsNameTest
