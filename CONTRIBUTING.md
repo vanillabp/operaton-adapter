@@ -210,7 +210,10 @@ goes like this:
      elements. Use `OperatonExtensionNamespaces.newChildOf` (decision 2 in the repository's
      DECISIONS.md);
    - a Camunda name in a string: a property such as `camunda.bpm.enabled`, a path such as
-     `/camunda`, a group such as `camunda-admin`, a resource under `org/camunda/`, a class name;
+     `/camunda`, a group such as `camunda-admin`, a resource under `org/camunda/`, a class name. The
+     recipe already writes the names in the web applications module and the examples which named
+     `camunda-xstream`, which does not run on Operaton. A sentence in a new wording may need a new
+     rule there, which is better than a fix on `main`;
    - a new use of the deployment source, which carries the adapter type (decision 6 in the
      repository's DECISIONS.md).
 4. Read the new entries of the

@@ -1087,6 +1087,8 @@ recipeList:
       filePattern: 'spring-boot/src/test/java/io/vanillabp/*/springboot/EveryVanillaBpTypeOfTheConfigurationIsASectionTest.java'
   # END nested type imports
   - io.vanillabp.operaton.Camunda7NamesInText
+  - io.vanillabp.operaton.TheDataformatOfTheExamples
+  - io.vanillabp.operaton.TheWebApplicationsOfOperaton
   - io.vanillabp.operaton.DecisionsOfTheCamunda7Adapter
   - io.vanillabp.operaton.JacksonOfTheFeelEngine
 ---
@@ -1371,6 +1373,155 @@ recipeList:
       caseSensitive: true
       regex: true
       filePattern: 'spring-boot-webapps/pom.xml'
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: io.vanillabp.operaton.TheDataformatOfTheExamples
+displayName: The examples of a dataformat name SPIN
+description: >-
+  The Camunda 7 adapter names camunda-xstream next to SPIN where it explains the engine plugins
+  and the serialization format. camunda-xstream is built against Camunda's packages and does not
+  run on Operaton, so it must not be an example in a comment or in a message here. The tests keep
+  'application/xstream': there it is only a name which is passed on.
+recipeList:
+  # The message about a plugin class which is not on the classpath. $1 is the line break of the
+  # text block.
+  - org.openrewrite.text.FindAndReplace:
+      find: '\(e\.g\. ''org\.camunda:camunda-xstream'' (\\\n +)for ''org\.camunda\.xstream\.ProcessEnginePlugin''\)'
+      replace: '(e.g. $1''org.operaton.bpm:operaton-engine-plugin-spin'' for $1''org.operaton.spin.plugin.impl.SpinProcessEnginePlugin'')'
+      caseSensitive: true
+      regex: true
+      filePattern: '**/src/main/java/**/*.java'
+  # The YAML example. SPIN's plugin needs no properties, so they go.
+  - org.openrewrite.text.FindAndReplace:
+      find: '( \* +)xstream:(\n \* +plugin-class: )org\.camunda\.xstream\.ProcessEnginePlugin\n \* +properties:(?:\n \* {13}\S[^\n]*)+'
+      replace: '$1spin:$2org.operaton.spin.plugin.impl.SpinProcessEnginePlugin'
+      caseSensitive: true
+      regex: true
+      filePattern: '**/src/main/java/**/*.java'
+  - org.openrewrite.text.FindAndReplace:
+      find: 'org.camunda.xstream.ProcessEnginePlugin'
+      replace: 'org.operaton.spin.plugin.impl.SpinProcessEnginePlugin'
+      caseSensitive: true
+      filePattern: '**/src/main/java/**/*.java'
+  - org.openrewrite.text.FindAndReplace:
+      find: 'serialization-format: application/xstream'
+      replace: 'serialization-format: application/json'
+      caseSensitive: true
+      filePattern: '**/src/main/java/**/*.java'
+  # The sentences. A comment may break the line inside them.
+  - org.openrewrite.text.FindAndReplace:
+      find: 'a dataformat(\n \* )\(camunda-xstream, SPIN\) or any other Camunda plugin gets into an embedded engine which\n \* VanillaBP builds:'
+      replace: 'a dataformat such as$1SPIN, or any other Operaton plugin, gets into an embedded engine which VanillaBP builds:'
+      caseSensitive: true
+      regex: true
+      filePattern: '**/src/main/java/**/*.java'
+  - org.openrewrite.text.FindAndReplace:
+      find: 'dataformat \(camunda-xstream,(\s+(?:\*\s+)?)SPIN\)'
+      replace: 'dataformat such as$1SPIN'
+      caseSensitive: true
+      regex: true
+      filePattern: '**/src/main/java/**/*.java'
+  - org.openrewrite.text.FindAndReplace:
+      find: ', as camunda-xstream does on Spring Boot.'
+      replace: '.'
+      caseSensitive: true
+      filePattern: '**/src/main/java/**/*.java'
+  - org.openrewrite.text.FindAndReplace:
+      find: '(\(the SPIN JSON dataformat\)) or\s+(?:\*\s+)?(?:<code>|\{@code )application/xstream(?:</code>|\})\s+(?:\*\s+)?\(camunda-xstream\)\.'
+      replace: '$1.'
+      caseSensitive: true
+      regex: true
+      filePattern: '**/src/main/java/**/*.java'
+  - org.openrewrite.text.FindAndReplace:
+      find: '(for the SPIN JSON dataformat) or\s+\*\s+<code>application/xstream</code> for\s+\*\s+<a href="[^"]*">camunda-xstream</a>\.'
+      replace: '$1.'
+      caseSensitive: true
+      regex: true
+      filePattern: '**/src/main/java/**/*.java'
+  - org.openrewrite.text.FindAndReplace:
+      find: '(\(the SPIN JSON dataformat\)),\s+\*\s+<code>application/xstream</code>\s+\*\s+\(<a href="[^"]*">camunda-xstream</a>\) or any'
+      replace: '$1 or any'
+      caseSensitive: true
+      regex: true
+      filePattern: '**/src/main/java/**/*.java'
+  - org.openrewrite.text.FindAndReplace:
+      find: '''application/json'', camunda-xstream for ''application/xstream'')'
+      replace: '''application/json'')'
+      caseSensitive: true
+      filePattern: '**/src/main/java/**/*.java'
+  - org.openrewrite.text.FindAndReplace:
+      find: '''application/json'' or ''application/xstream'''
+      replace: '''application/json'''
+      caseSensitive: true
+      filePattern: '**/src/main/resources/META-INF/additional-spring-configuration-metadata.json'
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: io.vanillabp.operaton.TheWebApplicationsOfOperaton
+displayName: The web applications are Operaton's
+description: >-
+  Operaton serves its web applications at '/operaton', calls the group of the administrators
+  'operaton-admin' and reads 'operaton.bpm.enabled'. No Java recipe sees these names in the
+  strings and comments of the web applications module. The test of the keys of version 1 is left
+  out: those keys are Camunda's.
+recipeList:
+  # The path of the web applications.
+  - org.openrewrite.text.FindAndReplace:
+      find: '(?<![\w./])/camunda\b'
+      replace: '/operaton'
+      caseSensitive: true
+      regex: true
+      filePattern: 'spring-boot-webapps/src/main/java/**/*.java;spring-boot-webapps/src/test/java/**/*WebappsBootTest.java;spring-boot-webapps/src/test/java/**/*WebappsEnvironmentPostProcessorTest.java;spring-boot-webapps/src/test/java/**/*WebappsTwoAdapterIdsTest.java;spring-boot-webapps/src/test/java/**/*WebappsWithoutAdminUserTest.java'
+  # The group of the administrators, and the name VanillaBP gives it.
+  - org.openrewrite.text.FindAndReplace:
+      find: 'camunda-admin'
+      replace: 'operaton-admin'
+      caseSensitive: true
+      filePattern: 'spring-boot-webapps/src/main/java/**/*.java;spring-boot-webapps/src/test/java/**/*WebappsBootTest.java;spring-boot-webapps/src/test/java/**/*WebappsEnvironmentPostProcessorTest.java;spring-boot-webapps/src/test/java/**/*WebappsTwoAdapterIdsTest.java;spring-boot-webapps/src/test/java/**/*WebappsWithoutAdminUserTest.java'
+  - org.openrewrite.text.FindAndReplace:
+      find: 'camunda BPM Administrators'
+      replace: 'Operaton BPM Administrators'
+      caseSensitive: true
+      filePattern: 'spring-boot-webapps/src/main/java/**/*.java'
+  # The key which switches the starter's engine off.
+  - org.openrewrite.text.FindAndReplace:
+      find: 'camunda.bpm.enabled'
+      replace: 'operaton.bpm.enabled'
+      caseSensitive: true
+      filePattern: 'spring-boot-webapps/src/main/java/**/*.java'
+  # The sentences about the engine's own starter and web applications. What is said about 'a fork
+  # of Camunda 7' stays.
+  - org.openrewrite.text.FindAndReplace:
+      find: 'Camunda''s'
+      replace: 'Operaton''s'
+      caseSensitive: true
+      filePattern: 'spring-boot-webapps/src/main/java/**/*.java;spring-boot-webapps/src/test/java/**/*WebappsBootTest.java;spring-boot-webapps/src/test/java/**/*WebappsEnvironmentPostProcessorTest.java;spring-boot-webapps/src/test/java/**/*WebappsTwoAdapterIdsTest.java;spring-boot-webapps/src/test/java/**/*WebappsWithoutAdminUserTest.java'
+  - org.openrewrite.text.FindAndReplace:
+      find: '\bof Camunda\b(?! 7)'
+      replace: 'of Operaton'
+      caseSensitive: true
+      regex: true
+      filePattern: 'spring-boot-webapps/src/main/java/**/*.java;spring-boot-webapps/src/test/java/**/*WebappsBootTest.java;spring-boot-webapps/src/test/java/**/*WebappsEnvironmentPostProcessorTest.java;spring-boot-webapps/src/test/java/**/*WebappsTwoAdapterIdsTest.java;spring-boot-webapps/src/test/java/**/*WebappsWithoutAdminUserTest.java'
+  - org.openrewrite.text.FindAndReplace:
+      find: 'the Camunda webapps'
+      replace: 'the Operaton webapps'
+      caseSensitive: true
+      filePattern: 'spring-boot-webapps/src/main/java/**/*.java;spring-boot-webapps/src/test/java/**/*WebappsBootTest.java;spring-boot-webapps/src/test/java/**/*WebappsEnvironmentPostProcessorTest.java;spring-boot-webapps/src/test/java/**/*WebappsTwoAdapterIdsTest.java;spring-boot-webapps/src/test/java/**/*WebappsWithoutAdminUserTest.java'
+  - org.openrewrite.text.FindAndReplace:
+      find: 'a Camunda web application'
+      replace: 'an Operaton web application'
+      caseSensitive: true
+      filePattern: 'spring-boot-webapps/src/main/java/**/*.java;spring-boot-webapps/src/test/java/**/*WebappsBootTest.java;spring-boot-webapps/src/test/java/**/*WebappsEnvironmentPostProcessorTest.java;spring-boot-webapps/src/test/java/**/*WebappsTwoAdapterIdsTest.java;spring-boot-webapps/src/test/java/**/*WebappsWithoutAdminUserTest.java'
+  # The name of a test method, and the text a test looks for in the page.
+  - org.openrewrite.text.FindAndReplace:
+      find: 'camundasOwnAutoConfigurationIsOff'
+      replace: 'operatonsOwnAutoConfigurationIsOff'
+      caseSensitive: true
+      filePattern: 'spring-boot-webapps/src/main/java/**/*.java;spring-boot-webapps/src/test/java/**/*WebappsBootTest.java;spring-boot-webapps/src/test/java/**/*WebappsEnvironmentPostProcessorTest.java;spring-boot-webapps/src/test/java/**/*WebappsTwoAdapterIdsTest.java;spring-boot-webapps/src/test/java/**/*WebappsWithoutAdminUserTest.java'
+  - org.openrewrite.text.FindAndReplace:
+      find: '"Camunda"'
+      replace: '"Operaton"'
+      caseSensitive: true
+      filePattern: 'spring-boot-webapps/src/main/java/**/*.java;spring-boot-webapps/src/test/java/**/*WebappsBootTest.java;spring-boot-webapps/src/test/java/**/*WebappsEnvironmentPostProcessorTest.java;spring-boot-webapps/src/test/java/**/*WebappsTwoAdapterIdsTest.java;spring-boot-webapps/src/test/java/**/*WebappsWithoutAdminUserTest.java'
 ---
 type: specs.openrewrite.org/v1beta/recipe
 name: io.vanillabp.operaton.DecisionsOfTheCamunda7Adapter
