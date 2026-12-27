@@ -12,7 +12,7 @@ import org.springframework.mock.env.MockEnvironment;
 import io.vanillabp.integration.test.utils.SuppressOutputExtension;
 
 /**
- * Camunda's engine auto-configuration must not run next to VanillaBP's engines. The post
+ * Operaton's engine auto-configuration must not run next to VanillaBP's engines. The post
  * processor decides that, before any bean is created.
  */
 @ExtendWith(SuppressOutputExtension.class)
@@ -21,7 +21,7 @@ public class OperatonWebappsEnvironmentPostProcessorTest {
   private final OperatonWebappsEnvironmentPostProcessor postProcessor = new OperatonWebappsEnvironmentPostProcessor();
 
   @Test
-  @DisplayName("Camunda's engine auto-configuration is switched off by default")
+  @DisplayName("Operaton's engine auto-configuration is switched off by default")
   public void switchedOffByDefault() {
 
     final var environment = new MockEnvironment();

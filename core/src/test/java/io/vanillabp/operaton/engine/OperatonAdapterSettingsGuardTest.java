@@ -17,7 +17,6 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.operaton.bpm.engine.ProcessEngine;
 import org.operaton.bpm.engine.ProcessEngines;
 import org.operaton.bpm.engine.impl.bpmn.parser.AbstractBpmnParseListener;
-import org.operaton.bpm.engine.impl.bpmn.parser.BpmnParseListener;
 import org.operaton.bpm.engine.impl.cfg.AbstractProcessEnginePlugin;
 import org.operaton.bpm.engine.impl.cfg.ProcessEngineConfigurationImpl;
 import org.operaton.bpm.engine.impl.cfg.ProcessEnginePlugin;
@@ -26,6 +25,7 @@ import org.operaton.bpm.engine.impl.persistence.StrongUuidGenerator;
 
 import io.vanillabp.integration.test.utils.CapturedOutput;
 import io.vanillabp.integration.test.utils.SuppressOutputExtension;
+import io.vanillabp.operaton.ParseListeners;
 
 /**
  * What the watch around the engine plugins does with a real engine on H2. A plugin which
@@ -154,9 +154,8 @@ public class OperatonAdapterSettingsGuardTest {
     // what the adapter sets on both platforms
     configuration.setIdGenerator(new StrongUuidGenerator());
     configuration.setJobExecutorDeploymentAware(true);
-    configuration
-        .setCustomPreBPMNParseListeners(new ArrayList<>(List.<BpmnParseListener>of(new AbstractBpmnParseListener() {
-        })));
+    ParseListeners.before(configuration, new AbstractBpmnParseListener() {
+    });
     configuration
         .getProcessEnginePlugins()
         .addAll(List.of(plugins));

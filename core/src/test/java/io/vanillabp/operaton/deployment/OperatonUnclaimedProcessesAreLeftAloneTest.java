@@ -11,7 +11,6 @@ import static org.mockito.Mockito.when;
 
 import java.io.ByteArrayInputStream;
 import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
 import java.util.List;
 
 import org.junit.jupiter.api.AfterEach;
@@ -33,6 +32,7 @@ import org.operaton.bpm.model.bpmn.BpmnModelInstance;
 import io.vanillabp.integration.adapter.spi.workflowtask.WorkflowTaskInvoker;
 import io.vanillabp.integration.adapter.spi.workflowtask.WorkflowTaskWiring;
 import io.vanillabp.integration.test.utils.SuppressOutputExtension;
+import io.vanillabp.operaton.ParseListeners;
 import io.vanillabp.operaton.TestCollaborators;
 import io.vanillabp.operaton.wiring.OperatonAsyncBpmnParseListener;
 import io.vanillabp.operaton.wiring.OperatonTaskCancellationListener;
@@ -132,14 +132,8 @@ public class OperatonUnclaimedProcessesAreLeftAloneTest {
     configuration.setJdbcUrl("jdbc:h2:mem:unclaimed-%s;DB_CLOSE_DELAY=-1".formatted(System.nanoTime()));
     configuration.setJobExecutorActivate(false);
     configuration.setHistoryTimeToLive("P30D");
-    // a list the engine appends its own listeners to, so an immutable one breaks it
-    configuration
-        .setCustomPostBPMNParseListeners(
-            new ArrayList<>(
-                List
-                    .of(
-                        new OperatonAsyncBpmnParseListener(
-                            cancellationListener, userTaskEventListener, kind -> startListener))));
+    ParseListeners.after(configuration, new OperatonAsyncBpmnParseListener(
+        cancellationListener, userTaskEventListener, kind -> startListener));
     engine = configuration.buildProcessEngine();
 
     core = TestCollaborators.aCoreClaimingEveryProcess();

@@ -20,7 +20,6 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.operaton.bpm.engine.ProcessEngine;
 import org.operaton.bpm.engine.delegate.JavaDelegate;
 import org.operaton.bpm.engine.impl.RepositoryServiceImpl;
-import org.operaton.bpm.engine.impl.bpmn.parser.BpmnParseListener;
 import org.operaton.bpm.engine.impl.cfg.StandaloneInMemProcessEngineConfiguration;
 import org.operaton.bpm.engine.impl.persistence.entity.JobEntity;
 import org.operaton.bpm.engine.impl.persistence.entity.ProcessDefinitionEntity;
@@ -28,6 +27,7 @@ import org.operaton.bpm.engine.impl.pvm.process.ScopeImpl;
 
 import io.vanillabp.integration.test.utils.CapturedOutput;
 import io.vanillabp.integration.test.utils.SuppressOutputExtension;
+import io.vanillabp.operaton.ParseListeners;
 
 /**
  * Where the transactions of a claimed process begin and end, on a real engine.
@@ -475,19 +475,13 @@ public class OperatonTransactionBoundariesTest {
       List
           .of("Process", "EveryElement", "StartedByATimer")
           .forEach(process -> registry.registerProcess("module", process, process));
-      // a list the engine appends its own listeners to, so an immutable one breaks it
-      configuration
-          .setCustomPreBPMNParseListeners(
-              new ArrayList<BpmnParseListener>(
-                  List
-                      .of(
-                          new OperatonAsyncBpmnParseListener(
-                              new OperatonTaskCancellationListener(null, registry), new OperatonUserTaskEventListener(
-                                  null, registry), kind -> execution -> {
-                                    if ("nobody-knows-this-workflow".equals(execution.getProcessBusinessKey())) {
-                                      throw new IllegalStateException("refused");
-                                    }
-                                  }))));
+      ParseListeners.before(configuration, new OperatonAsyncBpmnParseListener(
+          new OperatonTaskCancellationListener(null, registry), new OperatonUserTaskEventListener(
+              null, registry), kind -> execution -> {
+                if ("nobody-knows-this-workflow".equals(execution.getProcessBusinessKey())) {
+                  throw new IllegalStateException("refused");
+                }
+              }));
     }
     final var engine = configuration.buildProcessEngine();
     engines.add(engine);
