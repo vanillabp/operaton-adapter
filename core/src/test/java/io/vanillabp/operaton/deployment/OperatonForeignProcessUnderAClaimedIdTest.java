@@ -12,8 +12,6 @@ import static org.mockito.Mockito.verify;
 
 import java.io.ByteArrayInputStream;
 import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
-import java.util.List;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -31,6 +29,7 @@ import org.operaton.bpm.model.bpmn.BpmnModelInstance;
 import io.vanillabp.integration.adapter.spi.workflowstart.BpmsInitiatedStartInvoker;
 import io.vanillabp.integration.adapter.spi.workflowtask.WorkflowTaskInvoker;
 import io.vanillabp.integration.test.utils.SuppressOutputExtension;
+import io.vanillabp.operaton.ParseListeners;
 import io.vanillabp.operaton.TestCollaborators;
 import io.vanillabp.operaton.wiring.OperatonAsyncBpmnParseListener;
 import io.vanillabp.operaton.wiring.OperatonBpmsInitiatedStartListener;
@@ -104,8 +103,7 @@ public class OperatonForeignProcessUnderAClaimedIdTest {
     final var cancellations = new OperatonTaskCancellationListener(invoker, registry);
     final var userTaskEvents = new OperatonUserTaskEventListener(invoker, registry);
     final var parseListener = new OperatonAsyncBpmnParseListener(cancellations, userTaskEvents, startListeners);
-    // a list the engine appends its own listeners to, so an immutable one breaks it
-    configuration.setCustomPostBPMNParseListeners(new ArrayList<>(List.of(parseListener)));
+    ParseListeners.after(configuration, parseListener);
     engine = configuration.buildProcessEngine();
 
     final var service = new OperatonDeploymentService(

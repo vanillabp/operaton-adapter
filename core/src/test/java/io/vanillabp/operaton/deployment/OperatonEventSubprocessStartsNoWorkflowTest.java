@@ -24,6 +24,7 @@ import org.operaton.bpm.engine.impl.pvm.process.ActivityImpl;
 
 import io.vanillabp.integration.adapter.spi.workflowstart.BpmsInitiatedStartSpec;
 import io.vanillabp.integration.test.utils.SuppressOutputExtension;
+import io.vanillabp.operaton.ParseListeners;
 import io.vanillabp.operaton.TestCollaborators;
 import io.vanillabp.operaton.wiring.OperatonAsyncBpmnParseListener;
 import io.vanillabp.operaton.wiring.OperatonTaskRegistry;
@@ -268,7 +269,7 @@ public class OperatonEventSubprocessStartsNoWorkflowTest {
     final var configuration = new StandaloneInMemProcessEngineConfiguration();
     configuration.setProcessEngineName("event-subprocess-test");
     configuration.setJobExecutorActivate(false);
-    configuration.setCustomPreBPMNParseListeners(new java.util.ArrayList<>(List.of(parseListener)));
+    ParseListeners.before(configuration, parseListener);
     return configuration.buildProcessEngine();
 
   }

@@ -7,6 +7,7 @@ import org.operaton.bpm.engine.ProcessEngine;
 import org.operaton.bpm.engine.impl.cfg.StandaloneProcessEngineConfiguration;
 import org.operaton.bpm.engine.impl.persistence.entity.JobEntity;
 
+import io.vanillabp.operaton.ParseListeners;
 import io.vanillabp.operaton.wiring.OperatonAsyncBpmnParseListener;
 import io.vanillabp.operaton.wiring.OperatonTaskCancellationListener;
 import io.vanillabp.operaton.wiring.OperatonTaskRegistry;
@@ -47,12 +48,9 @@ final class AnEngineRunningCompensation implements AutoCloseable {
       // a process alone which this application did not deploy
       final var registry = new OperatonTaskRegistry();
       registry.registerProcess("compensation", BPMN_PROCESS_ID, BPMN_PROCESS_ID);
-      final var parseListeners = new java.util.ArrayList<org.operaton.bpm.engine.impl.bpmn.parser.BpmnParseListener>();
-      parseListeners
-          .add(
-              new OperatonAsyncBpmnParseListener(
-                  new OperatonTaskCancellationListener(null, registry), new OperatonUserTaskEventListener(null, registry)));
-      configuration.setCustomPostBPMNParseListeners(parseListeners);
+      ParseListeners.after(configuration,
+          new OperatonAsyncBpmnParseListener(
+              new OperatonTaskCancellationListener(null, registry), new OperatonUserTaskEventListener(null, registry)));
     }
     this.processEngine = configuration.buildProcessEngine();
     processEngine

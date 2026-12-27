@@ -204,8 +204,8 @@ public class OperatonQuarkusEngineHolder implements OperatonWorkflowProcessingLi
     // an adapter id which may let its engine sleep needs the acquisition loop which asks
     // for the next due date. The executor itself installs that loop. Without the sleep it is
     // the executor the engine would build itself, apart from the class loader its jobs run
-    // with. The adapter builds it here, so that the
-    // keys of the job executor reach it before the engine starts it
+    // with. The adapter builds it here, so that the keys of the job executor reach it before
+    // the engine starts it
     final var jobExecutor = properties.sleepsUntilSomethingIsDue()
         ? new io.vanillabp.operaton.engine.OperatonSleepingJobExecutor(adapterId)
         : new io.vanillabp.operaton.engine.OperatonApplicationJobExecutor();
