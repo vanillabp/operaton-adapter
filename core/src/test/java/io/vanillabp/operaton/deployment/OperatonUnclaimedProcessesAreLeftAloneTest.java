@@ -206,7 +206,7 @@ public class OperatonUnclaimedProcessesAreLeftAloneTest {
       final ActivityImpl userTask) {
 
     final var taskDefinition = ((UserTaskActivityBehavior) userTask.getActivityBehavior()).getTaskDefinition();
-    final var builtIn = taskDefinition.getBuiltinTaskListenersForEvent(TaskListener.EVENTNAME_CREATE);
+    final List<TaskListener> builtIn = taskDefinition.getBuiltinTaskListenersForEvent(TaskListener.EVENTNAME_CREATE);
     return (builtIn != null) && builtIn.contains(userTaskEventListener);
 
   }
