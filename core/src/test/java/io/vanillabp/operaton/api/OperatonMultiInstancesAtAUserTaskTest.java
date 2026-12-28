@@ -23,6 +23,7 @@ import org.operaton.bpm.engine.impl.util.xml.Element;
 import org.operaton.bpm.model.bpmn.Bpmn;
 
 import io.vanillabp.integration.test.utils.SuppressOutputExtension;
+import io.vanillabp.operaton.ParseListeners;
 
 /**
  * What the engine hands a TASK LISTENER. The levels of a user task depend on this one thing.
@@ -103,7 +104,7 @@ public class OperatonMultiInstancesAtAUserTaskTest {
     configuration.setProcessEngineName(databaseName);
     configuration.setHistoryTimeToLive("P1D");
     // a list of its own, because the engine adds its own listeners to the list it is given
-    configuration.setCustomPostBPMNParseListeners(new ArrayList<>(List.of(new ListeningToEveryUserTask())));
+    ParseListeners.after(configuration, new ListeningToEveryUserTask());
     final var engine = configuration.buildProcessEngine();
     engine
         .getRepositoryService()
