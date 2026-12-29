@@ -20,6 +20,7 @@ import org.operaton.bpm.model.bpmn.impl.BpmnModelConstants;
 import org.operaton.bpm.model.bpmn.instance.FlowElement;
 import org.operaton.bpm.model.bpmn.instance.Process;
 import org.operaton.bpm.model.dmn.Dmn;
+import org.operaton.bpm.model.dmn.impl.DmnModelConstants;
 import org.operaton.bpm.model.xml.instance.DomElement;
 
 import io.vanillabp.operaton.wiring.OperatonExtensionElements;
@@ -106,8 +107,12 @@ final class OperatonBeansInExpressions {
           "elementVariable", "resultVariable", "resultVariableName", "initiator", "errorCodeVariable",
           "errorMessageVariable", "escalationCodeVariable");
 
-  /** The namespace of Camunda's attributes in a DMN file. A fork's engine reads it as well. */
-  private static final String NAMESPACE_IN_DMN = "http://camunda.org/schema/1.0/dmn";
+  /**
+   * The namespaces of the engine's attributes in a DMN file. Operaton reads its own one first, and
+   * Camunda's after it. See decision 2 in the repository's DECISIONS.md.
+   */
+  private static final List<String> NAMESPACES_IN_DMN = List
+      .of(DmnModelConstants.OPERATON_NS, "http://camunda.org/schema/1.0/dmn");
 
   /** The elements of DMN which hold an expression in a child element <code>text</code>. */
   private static final Set<String> EXPRESSIONS_OF_DMN = Set
@@ -534,7 +539,9 @@ final class OperatonBeansInExpressions {
         : switch (element.getLocalName()) {
           // the element variable of a multi-instance element as BPMN writes it, and the results
           // and variables of a decision
-          case "input" -> Stream.ofNullable(element.getAttribute(NAMESPACE_IN_DMN, "inputVariable"));
+          case "input" -> NAMESPACES_IN_DMN
+              .stream()
+              .map(namespace -> element.getAttribute(namespace, "inputVariable"));
           case "inputDataItem", "output", "variable" -> Stream.ofNullable(element.getAttribute("name"));
           default -> ATTRIBUTES_NAMING_A_VARIABLE
               .stream()
