@@ -241,6 +241,9 @@ public class OperatonQuarkusEngineHolder implements OperatonWorkflowProcessingLi
     configuration
         .setHistoryTimeToLive(io.vanillabp.operaton.engine.OperatonHistoryTimeToLive
             .forTheEngine(properties.getHistoryTimeToLive()));
+    // the time to live only says from when on history may go. The engine deletes it in a job,
+    // and it creates that job only where a window is configured
+    io.vanillabp.operaton.engine.OperatonHistoryCleanup.applyTo(configuration, properties.getHistoryCleanup());
     // nested values shared by a workflow aggregate become object variables. The
     // application chooses the format they are stored in. It is configured once at the
     // adapter and applied to the engine here, so nobody has to touch the engine
@@ -328,6 +331,9 @@ public class OperatonQuarkusEngineHolder implements OperatonWorkflowProcessingLi
           properties, e);
       throw e;
     }
+    io.vanillabp.operaton.engine.OperatonHistoryCleanup
+        .whyNothingIsDeleted(adapterId, configuration)
+        .ifPresent(log::info);
     this.jobExecutorLifecycle = new OperatonJobExecutorLifecycle(
         adapterId, ((ProcessEngineConfigurationImpl) processEngine.getProcessEngineConfiguration()).getJobExecutor());
 
