@@ -22,6 +22,11 @@ VanillaBP 1 had no adapter for Operaton, so there is nothing to upgrade from in 
     `camunda-xstream`, so `application/xstream` needs a plugin of your own.
   - **BPMN models stay as they are.** The namespace `camunda:` still works, see
     [Both BPMN namespaces work](./README.md#both-bpmn-namespaces-work) in the README.
+- An application which comes from version 2.0 of this adapter and names Spring beans in the
+  expressions of its models needs the key `vanillabp.adapters.<id>.beans-in-expressions: true` from
+  2.1 on. The start ends for such a model and names the key. Read
+  [the section about it](https://github.com/vanillabp/camunda7-adapter/blob/main/UPGRADE.md#from-21-on-an-expression-does-not-reach-your-spring-beans)
+  in the guide of the Camunda 7 adapter, above all if workflows are running.
 - An application which moves from Camunda 7 to Operaton reads
   [Migrating from Camunda 7](./README.md#migrating-from-camunda-7) in the README.
 

@@ -139,8 +139,10 @@ vanillabp:
 The keys are the ones of the Camunda 7 adapter, at `vanillabp.adapters.<id>.*`:
 `database-schema-update`, `history-time-to-live`, `history-level`, `data-source-name`, `table-prefix`,
 `serialization-format`, `engine-plugins`, `tenant-id`, `accept-unscoped-identifiers`,
-`allow-listeners`, `allow-plugins-to-change-adapter-settings`, `sleep-until-something-is-due`,
-`db-metrics-reporting` and the block `job-executor`. None of them names Camunda, so none of them changed.
+`allow-listeners`, `beans-in-expressions` (Spring Boot only),
+`allow-plugins-to-change-adapter-settings`, `sleep-until-something-is-due`, `db-metrics-reporting`,
+`dmn-feel-legacy-behavior` and the blocks `history-cleanup` and `job-executor`. None of them names
+Camunda, so none of them changed.
 Operaton's job executor has one setting the Camunda 7 engine lacks, `jobExecutorAcquireWithSkipLocked`.
 Its key is `job-executor.acquire-with-skip-locked`, `false` by default as in the engine. With `true`,
 the query which fetches the jobs skips the rows another engine on the same database is locking at
