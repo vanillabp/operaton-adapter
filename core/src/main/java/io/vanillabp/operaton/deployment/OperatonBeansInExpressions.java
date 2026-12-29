@@ -15,7 +15,6 @@ import java.util.stream.Stream;
 
 import org.operaton.bpm.impl.juel.Builder;
 import org.operaton.bpm.impl.juel.Builder.Feature;
-import org.operaton.bpm.impl.juel.jakarta.el.ELException;
 import org.operaton.bpm.model.bpmn.BpmnModelInstance;
 import org.operaton.bpm.model.bpmn.impl.BpmnModelConstants;
 import org.operaton.bpm.model.bpmn.instance.FlowElement;
@@ -24,6 +23,7 @@ import org.operaton.bpm.model.dmn.Dmn;
 import org.operaton.bpm.model.xml.instance.DomElement;
 
 import io.vanillabp.operaton.wiring.OperatonExtensionElements;
+import jakarta.el.ELException;
 
 /**
  * Finds the beans which the expressions of a model name, and says what follows from them.
