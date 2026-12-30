@@ -24,12 +24,10 @@ public class OperatonAdditionalKeyOfAnotherAdapterTest {
       .assertException(throwable -> {
         final var message = OperatonAdditionalKeysApplication.messagesOf(throwable);
         Assertions.assertTrue(
-            message.contains("'"
-                + ELSEWHERE
-                + "': adapter 'elsewhere' is no Operaton adapter, so nothing reads this key."),
+            message.contains(ELSEWHERE),
             () -> "expected the guiding startup failure but got:\n"
                 + message);
-        Assertions.assertTrue(message.contains("Write each of them below an Operaton adapter id (c7)"), message);
+        Assertions.assertTrue(message.contains("Write it below 'c7', or remove it."), message);
       });
 
   @Test

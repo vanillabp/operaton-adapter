@@ -1,13 +1,9 @@
 package io.vanillabp.operaton.quarkus.deployment;
 
-import java.util.ArrayList;
 
 import io.quarkus.arc.deployment.AdditionalBeanBuildItem;
 import io.quarkus.deployment.annotations.BuildProducer;
 import io.quarkus.deployment.annotations.BuildStep;
-import io.quarkus.deployment.annotations.ExecutionTime;
-import io.quarkus.deployment.annotations.Record;
-import io.quarkus.deployment.builditem.ConfigurationBuildItem;
 import io.quarkus.deployment.builditem.FeatureBuildItem;
 import io.quarkus.deployment.builditem.RunTimeConfigBuilderBuildItem;
 import io.quarkus.deployment.builditem.StaticInitConfigBuilderBuildItem;
@@ -17,9 +13,7 @@ import io.vanillabp.operaton.OperatonAdapter;
 import io.vanillabp.operaton.quarkus.runtime.OperatonAdapterProducer;
 import io.vanillabp.operaton.quarkus.runtime.OperatonEngineProducer;
 import io.vanillabp.operaton.quarkus.runtime.OperatonQuarkusAdditionalKeys;
-import io.vanillabp.operaton.quarkus.runtime.OperatonQuarkusKeysOfOtherAdapters;
 import io.vanillabp.operaton.quarkus.runtime.OperatonStartupObserver;
-import io.vanillabp.operaton.quarkus.runtime.VanillaBpOperatonProperties;
 
 /**
  * Quarkus extension of the VanillaBP Operaton adapter (embedded plain engine, JVM mode
@@ -158,45 +152,6 @@ public class OperatonIntegrationProcessor {
 
     staticInit.produce(new StaticInitConfigBuilderBuildItem(OperatonQuarkusAdditionalKeys.class));
     runTime.produce(new RunTimeConfigBuilderBuildItem(OperatonQuarkusAdditionalKeys.class));
-
-  }
-
-  /**
-   * Hands the keys of every mapping below <code>vanillabp</code> to the runtime. In an
-   * application with two adapters, the mappings of both together decide which keys are known. So
-   * a key of this adapter below the id of an adapter of another type passes the check for unknown
-   * keys. The engine producer ends the start for such a key, unless another mapping reads it as
-   * well. Only the build knows the mappings of every extension, so the patterns are taken here.
-   * See decision 74 in the Camunda 7 adapter's DECISIONS.md.
-   *
-   * @param configuration What the build knows about the configuration
-   * @param recorder Where the patterns go
-   */
-  @BuildStep
-  @Record(ExecutionTime.RUNTIME_INIT)
-  void rememberTheKeysEachMappingReads(
-      final ConfigurationBuildItem configuration,
-      final OperatonQuarkusKeysOfOtherAdapters recorder) {
-
-    final var keysOfThisAdapter = new ArrayList<String>();
-    final var keysOfOtherParts = new ArrayList<String>();
-    for (final var mapping : configuration
-        .getReadResult()
-        .getAllMappings()) {
-      final var prefix = mapping.getPrefix();
-      if (!"vanillabp".equals(prefix) && !prefix.startsWith("vanillabp.")) {
-        continue;
-      }
-      final var keys = io.smallrye.config.ConfigMappings
-          .getProperties(mapping)
-          .keySet();
-      if (mapping.getType() == VanillaBpOperatonProperties.class) {
-        keysOfThisAdapter.addAll(keys);
-      } else {
-        keysOfOtherParts.addAll(keys);
-      }
-    }
-    recorder.rememberTheKeysEachMappingReads(keysOfThisAdapter, keysOfOtherParts);
 
   }
 

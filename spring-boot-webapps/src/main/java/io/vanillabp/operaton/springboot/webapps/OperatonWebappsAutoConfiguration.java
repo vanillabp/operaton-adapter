@@ -8,6 +8,8 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplicat
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 
+import io.vanillabp.integration.adapter.spi.AdapterConfigurationKeys;
+import io.vanillabp.operaton.OperatonAdapter;
 import io.vanillabp.operaton.springboot.engine.OperatonEngineHolder;
 import io.vanillabp.operaton.springboot.processservice.OperatonProcessServiceConfiguration;
 
@@ -59,6 +61,29 @@ public class OperatonWebappsAutoConfiguration {
       final OperatonWebappsProperties properties) {
 
     return new OperatonWebappsRegistration(engines, properties);
+
+  }
+
+  /**
+   * Names the keys this module reads. They are added to the ones of the adapter, so the platform
+   * knows which adapter type reads them.
+   *
+   * @return The keys below <code>webapps</code>
+   */
+  @Bean
+  public static AdapterConfigurationKeys vanillaBpOperatonWebappsConfigurationKeys() {
+
+    return AdapterConfigurationKeys
+        .of(
+            OperatonAdapter.ADAPTER_TYPE,
+            AdapterConfigurationKeys
+                .atTheAdapter(
+                    "webapps.enabled",
+                    "webapps.admin-user.id",
+                    "webapps.admin-user.password",
+                    "webapps.admin-user.first-name",
+                    "webapps.admin-user.last-name",
+                    "webapps.admin-user.email"));
 
   }
 

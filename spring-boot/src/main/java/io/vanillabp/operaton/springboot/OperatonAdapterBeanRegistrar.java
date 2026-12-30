@@ -16,10 +16,12 @@ import org.springframework.core.env.Environment;
 import org.springframework.transaction.PlatformTransactionManager;
 
 import io.vanillabp.integration.adapter.AdapterBeanRegistrarSupport;
+import io.vanillabp.integration.adapter.spi.AdapterConfigurationKeys;
 import io.vanillabp.integration.adapter.spi.workflowtask.WorkflowTaskInvoker;
 import io.vanillabp.integration.config.EmptySections;
 import io.vanillabp.operaton.deployment.OperatonDeploymentService;
 import io.vanillabp.operaton.engine.OperatonAdditionalSettings;
+import io.vanillabp.operaton.engine.OperatonConfigurationKeys;
 import io.vanillabp.operaton.engine.OperatonEngineProperties;
 import io.vanillabp.operaton.engine.OperatonInstanceIdentity;
 import io.vanillabp.operaton.processservice.OperatonProcessService;
@@ -97,15 +99,14 @@ public class OperatonAdapterBeanRegistrar implements BeanRegistrar {
           whereTheSwitchIsSetAsConfiguration(environment));
     }
 
-    // a key of this adapter below an id of another type is bound by the overlay, so the
-    // platform counts it as read. Nothing reads it there, so it ends the start
-    if (!operatonAdapterIds.isEmpty()) {
-      registry.registerBean(
-          "Operaton_KeysBelowOtherAdaptersCheck",
-          OperatonKeysBelowOtherAdaptersCheck.class,
-          spec -> spec.supplier(supplierContext -> new OperatonKeysBelowOtherAdaptersCheck(
-              operatonAdapterIds, environment)));
-    }
+    // which keys this adapter reads. The platform ends the start for one of them below the id
+    // of another adapter type, also where no id has this type
+    final var keysOfThisAdapter = OperatonConfigurationKeys
+        .with(OperatonAdditionalSettings.namesOf(OperatonAdditionalSettings.load(applicationClassLoader())));
+    registry.registerBean(
+        "Operaton_ConfigurationKeys",
+        AdapterConfigurationKeys.class,
+        spec -> spec.supplier(supplierContext -> keysOfThisAdapter));
 
     operatonAdapterIds
         .forEach(adapterId -> {
@@ -226,9 +227,16 @@ public class OperatonAdapterBeanRegistrar implements BeanRegistrar {
                         workflowModuleId,
                         bpmnProcessId) -> deploymentOverlay
                             .allowListenersFor(adapterId, workflowModuleId, bpmnProcessId));
-                // a Spring bean named like a task definition takes the expression away
-                // from the method. The startup check asks the context the engine asks
-                deploymentService.setClassOfTheBeanNamed(engine::classOfTheBeanNamed);
+                // either the engine resolves Spring beans, and one named like a task definition
+                // takes the expression away from the method. Or it does not, and a model which
+                // names a bean cannot run. The startup checks ask the context the engine asks
+                if (deploymentOverlay
+                    .enginePropertiesFor(adapterId)
+                    .isBeansInExpressions()) {
+                  deploymentService.setClassOfTheBeanNamed(engine::classOfTheBeanNamed);
+                } else {
+                  deploymentService.setClassOfTheBeanOutOfReach(engine::classOfTheBeanNamed);
+                }
                 // a key at a level which does not read it would change nothing in silence
                 io.vanillabp.operaton.wiring.OperatonListeners.refuseKeysSetAtTaskLevel(
                     adapterId,
