@@ -389,6 +389,8 @@ public class OperatonEngineHolder implements OperatonWorkflowProcessingLifecycle
               processDefinitionKey) -> workflowEndedHandlerExists(tenantId, processDefinitionKey));
     }
     configuration.setCustomPreBPMNParseListeners(new java.util.ArrayList<>(java.util.List.of(parseListener)));
+    // the flags which the parse listener sets on a compensation handler count only with this
+    io.vanillabp.operaton.wiring.OperatonCompensationHandlerJobs.applyTo(configuration, taskRegistry);
     configuration.setProcessEngineName("vanillabp-operaton-%s".formatted(adapterId));
     configuration.setDataSource(dataSource);
     configuration.setTransactionManager(transactionManager);
@@ -740,7 +742,7 @@ public class OperatonEngineHolder implements OperatonWorkflowProcessingLifecycle
     if (taskExecutor != null) {
       taskExecutor.shutdown();
     }
-    log.info("Operaton[{}]: engine closed", adapterId);
+    log.debug("Operaton[{}]: engine closed", adapterId);
 
   }
 

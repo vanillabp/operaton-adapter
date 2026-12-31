@@ -70,7 +70,7 @@ final class OperatonJobExecutorRegistration {
     deploymentIds.forEach(managementService::registerDeploymentForJobExecutor);
 
     log
-        .info(
+        .debug(
             "Operaton[{}]: the job executor fetches the jobs of {} deployment(s) of workflow module '{}' "
                 + "(tenant '{}'), the current one and every earlier version. Jobs of any other deployment "
                 + "are left to the nodes which made it.",
