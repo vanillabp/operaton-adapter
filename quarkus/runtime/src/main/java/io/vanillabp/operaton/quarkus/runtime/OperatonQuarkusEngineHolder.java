@@ -180,6 +180,8 @@ public class OperatonQuarkusEngineHolder implements OperatonWorkflowProcessingLi
     configuration.setExpressionManager(new OperatonTaskExpressionManager(taskRegistry, workflowTaskInvoker));
     configuration.setCustomPreBPMNParseListeners(new java.util.ArrayList<>(
         java.util.List.of(parseListener)));
+    // the flags which the parse listener sets on a compensation handler count only with this
+    io.vanillabp.operaton.wiring.OperatonCompensationHandlerJobs.applyTo(configuration, taskRegistry);
     configuration.setProcessEngineName("vanillabp-operaton-%s".formatted(adapterId));
     configuration.setDataSource(dataSource);
     configuration.setDatabaseSchemaUpdate(properties.getDatabaseSchemaUpdate());
@@ -473,7 +475,7 @@ public class OperatonQuarkusEngineHolder implements OperatonWorkflowProcessingLi
 
     jobExecutorLifecycle.shutdown();
     processEngine.close();
-    log.info("Operaton[{}]: engine closed", adapterId);
+    log.debug("Operaton[{}]: engine closed", adapterId);
 
   }
 

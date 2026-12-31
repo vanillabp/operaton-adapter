@@ -16,6 +16,7 @@ import org.operaton.bpm.engine.history.HistoricProcessInstance;
 import org.operaton.bpm.model.bpmn.instance.CallActivity;
 
 import io.vanillabp.operaton.api.OperatonExecutions;
+import io.vanillabp.operaton.wiring.OperatonEngineCall;
 import io.vanillabp.spi.process.ProcessDefinition;
 import io.vanillabp.spi.process.WorkflowElementHistory;
 import io.vanillabp.spi.process.WorkflowElementType;
@@ -132,8 +133,13 @@ public class OperatonWorkflowViewer {
       final String processDefinitionId) {
 
     try {
-      return repositoryService
-          .getProcessModel(processDefinitionId);
+      // the engine throws where it does not know the definition
+      return OperatonEngineCall
+          .ask(
+              () -> repositoryService.getProcessModel(processDefinitionId),
+              model -> "the model is there",
+              "read the BPMN model of process definition '{}'",
+              processDefinitionId);
     } catch (final ProcessEngineException e) {
       log.debug(
           "Operaton[{}]: no BPMN XML for process definition '{}'",

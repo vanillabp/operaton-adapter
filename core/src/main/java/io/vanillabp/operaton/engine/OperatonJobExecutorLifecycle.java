@@ -80,7 +80,7 @@ public class OperatonJobExecutorLifecycle implements OperatonWorkflowProcessingL
 
     startedWorkflowModules.remove(workflowModuleId);
     if (startedWorkflowModules.isEmpty() && jobExecutor.isActive()) {
-      log.info("Operaton[{}]: stopping the job executor (last workflow module stopped)", adapterId);
+      log.debug("Operaton[{}]: stopping the job executor (last workflow module stopped)", adapterId);
       jobExecutor.shutdown();
     }
 
